@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" id="metaTheme" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="牛·驾驶舱">
+<meta name="description" content="MR.牛 · A股驾驶舱：市场温度、陶博士四层漏斗、板块 RPS、自选与个股体检。">
+<title>MR.牛 · 驾驶舱</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+/* ===================== 设计变量 ===================== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --bg:#070b14; --bg-elev:#0b1220;
+  --glow-a:rgba(60,128,255,.16); --glow-b:rgba(240,189,106,.07);
+  --surface:rgba(15,23,41,.76); --surface-solid:#0f1729; --surface-2:#162135; --surface-3:#1e2c46;
+  --line:rgba(148,178,230,.13); --line-2:rgba(148,178,230,.26);
+  --txt:#eaf0fc; --dim:#93a5c3; --dim2:#6f829e;
+  --accent:#6bb6ff; --accent-2:#3b82f6; --accent-soft:rgba(107,182,255,.12);
+  --gold:#f0bd6a; --gold-soft:rgba(240,189,106,.12);
+  --up:#ff6b6b; --down:#2fd3a5; --flat:#93a5c3;
+  --up-soft:rgba(255,107,107,.12); --down-soft:rgba(47,211,165,.11);
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --hdr:rgba(7,11,20,.78);
+  --sk:rgba(148,178,230,.07);
+  --r:22px;
+  --num:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+  --sans:"HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#f2efe6; --bg-elev:#fbf9f3;
+  --glow-a:rgba(59,130,246,.10); --glow-b:rgba(214,154,38,.16);
+  --surface:rgba(255,255,255,.82); --surface-solid:#ffffff; --surface-2:#f3f0e7; --surface-3:#e8e4d8;
+  --line:rgba(30,42,68,.11); --line-2:rgba(30,42,68,.24);
+  --txt:#182238; --dim:#54637b; --dim2:#8591a5;
+  --accent:#1f6feb; --accent-2:#1559c7; --accent-soft:rgba(31,111,235,.09);
+  --gold:#96670f; --gold-soft:rgba(191,137,32,.14);
+  --up:#d94a4a; --down:#0b9879; --flat:#6c7a90;
+  --up-soft:rgba(217,74,74,.10); --down-soft:rgba(11,152,121,.10);
+  --shadow:0 20px 50px rgba(50,60,90,.10);
+  --hdr:rgba(242,239,230,.84);
+  --sk:rgba(30,42,68,.07);
+}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:14.5px;line-height:1.5;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 560px at 8% -12%,var(--glow-a),transparent 62%),
+             radial-gradient(900px 520px at 100% -6%,var(--glow-b),transparent 58%)}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent-soft)}
+.up{color:var(--up)}
+.down{color:var(--down)}
+.flat{color:var(--flat)}
+.gold{color:var(--gold)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+svg{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* ===================== 顶栏 ===================== */
+.topbar{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 16px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--txt);flex-shrink:0}
+.brand .mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,#2f6df6,#0d2c6f);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 20px rgba(37,99,235,.32)}
+.brand .mark svg{width:22px;height:22px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.12}
+.brand .bt b{font-size:15.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.brand .bt b em{color:var(--gold);font-style:normal;margin:0 2px}
+.brand .bt small{font-family:var(--num);font-size:9.5px;letter-spacing:.2em;color:var(--dim2);margin-top:3px;font-weight:600}
+@media(max-width:540px){.brand .bt small{display:none}.brand .bt b{font-size:14.5px}}
+.tnav{display:none}
+@media(min-width:900px){
+  .tnav{display:flex;gap:2px;margin-left:22px}
+  .tnav a{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:11px;color:var(--dim);font-size:13.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+  .tnav a svg{width:16px;height:16px;opacity:.8}
+  .tnav a:hover{color:var(--txt)}
+  .tnav a.on{color:var(--txt);background:var(--surface-2);border-color:var(--line)}
+  .tnav a.on svg{color:var(--accent);opacity:1}
+}
+.sp{flex:1}
+.tools{display:flex;align-items:center;gap:6px}
+.status{display:none;align-items:center;gap:6px;font-size:11px;color:var(--dim2);margin-right:4px;white-space:nowrap}
+@media(min-width:780px){.status{display:flex}}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--down);box-shadow:0 0 0 3px var(--down-soft);flex:none}
+.dot.err{background:var(--up);box-shadow:0 0 0 3px var(--up-soft)}
+.ib{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--dim);display:grid;place-items:center;transition:color .15s,border-color .15s;flex:none}
+.ib:hover{color:var(--txt);border-color:var(--line-2)}
+.ib svg{width:17px;height:17px}
+.ib.spin svg{animation:spin .8s linear infinite}
+
+/* ===================== 底部导航 ===================== */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--hdr);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-top:1px solid var(--line)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:600;color:var(--dim2);border-radius:10px}
+.bnav a svg{width:20px;height:20px}
+.bnav a.on{color:var(--accent)}
+@media(min-width:900px){.bnav{display:none}}
+
+/* ===================== 布局 ===================== */
+.shell{max-width:1180px;margin:0 auto;padding:0 16px 98px;width:100%}
+@media(min-width:900px){.shell{padding-bottom:42px}}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.span12,.span7,.span5,.span6,.span4,.span8{grid-column:span 12}
+@media(min-width:980px){
+  .span7{grid-column:span 7}.span5{grid-column:span 5}.span6{grid-column:span 6}
+  .span4{grid-column:span 4}.span8{grid-column:span 8}
+}
+.pagehead{margin:26px 2px 16px;display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:var(--num);font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;text-transform:uppercase}
+h1{font-size:27px;line-height:1.22;margin:4px 0 2px;font-weight:800;letter-spacing:-.01em}
+.lede{font-size:12.5px;color:var(--dim);margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-h h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-h h3 .en{font-family:var(--num);font-size:9.5px;letter-spacing:.16em;color:var(--dim2);font-weight:600;margin-left:3px}
+.more{font-size:11.5px;color:var(--dim);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.more:hover{color:var(--accent)}
+.more svg{width:12px;height:12px}
+.hintline{font-size:10.5px;color:var(--dim2);line-height:1.7;margin-top:10px}
+.listcard{padding:6px 16px 8px}
+
+/* ===================== 市场温度 ===================== */
+.hero{display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,var(--surface),var(--surface-solid))}
+.hero .eyebrow{color:var(--dim2)}
+.hero-big{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tnum{font-family:var(--num);font-size:88px;line-height:.86;font-weight:700;letter-spacing:-.04em}
+.tunit{font-family:var(--num);font-size:26px;color:var(--dim2);line-height:1;margin-bottom:8px}
+.tchip{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-left:8px;margin-bottom:10px;letter-spacing:.04em;white-space:nowrap}
+.hero-sub{font-size:12px;color:var(--dim);margin-top:10px}
+.thermo-wrap{margin-top:18px}
+.thermo{position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,#2fd3a5 0%,#9ccf54 32%,#f0bd6a 54%,#ff9066 76%,#ff6b6b 100%)}
+.thermo i{position:absolute;top:50%;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.tscale{position:relative;height:18px;margin-top:7px;font-family:var(--num);font-size:10px;color:var(--dim2)}
+.tscale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tscale span:first-child{transform:none}
+.tscale span:last-child{transform:translateX(-100%)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.hstat{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.hstat .hk{display:block;font-size:10.5px;color:var(--dim2);white-space:nowrap}
+.hstat .hv{margin-top:4px;font-family:var(--num);font-size:20px;font-weight:600;display:flex;align-items:baseline;gap:4px;white-space:nowrap;letter-spacing:-.01em}
+.hstat .hv i{font-style:normal;color:var(--dim2);font-size:13px;font-weight:400}
+.hstat .hv b{font-weight:600}
+.readout{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--dim)}
+.readout b{color:var(--txt);font-weight:700;font-family:var(--num)}
+
+/* ===================== 漏斗 ===================== */
+.fstep{margin-bottom:9px}
+.fstep-top{display:flex;align-items:baseline;gap:8px;font-size:12.5px}
+.fstep-idx{font-family:var(--num);font-size:10px;color:var(--dim2);letter-spacing:.05em;width:18px;flex:none}
+.fstep-name{color:var(--dim);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstep-val{font-family:var(--num);font-weight:600;color:var(--txt);font-size:13.5px;white-space:nowrap}
+.fstep-val small{font-family:var(--num);font-size:10px;color:var(--dim2);font-weight:400;margin-left:5px}
+.fstep-tr{height:6px;border-radius:999px;background:var(--surface-2);margin:5px 0 0 26px;overflow:hidden}
+.fstep-tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(107,182,255,.4),var(--accent))}
+.fstep.gold .fstep-name{color:var(--txt);font-weight:700}
+.fstep.gold .fstep-val{color:var(--gold)}
+.fstep.gold .fstep-tr i{background:linear-gradient(90deg,rgba(240,189,106,.4),var(--gold))}
+.funnel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.funnel-foot .fl{font-size:11.5px;color:var(--dim2)}
+.funnel-foot .fl b{font-family:var(--num);color:var(--gold);font-size:16px;margin-left:6px;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:11px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.cta:hover{border-color:currentColor}
+.cta svg{width:13px;height:13px}
+
+/* ===================== 指数 ===================== */
+.idx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:620px){.idx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.idx-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.idx{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0}
+.idx-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.idx-name{font-size:12px;font-weight:700;white-space:nowrap}
+.idx-code{font-family:var(--num);font-size:10px;color:var(--dim2)}
+.idx-main{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:5px}
+.idx-val{font-family:var(--num);font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.idx-pct{font-family:var(--num);font-size:12px;font-weight:600;white-space:nowrap}
+.idx-pct .ar{font-size:8px;margin-right:2px;vertical-align:1px;font-style:normal}
+.idx-mas{display:flex;gap:4px;margin-top:8px;flex-wrap:nowrap}
+.ma{font-family:var(--num);font-size:9.5px;padding:2px 5px;border-radius:6px;white-space:nowrap;border:1px solid var(--line);color:var(--dim2)}
+.ma.on{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+
+/* ===================== 列表行 ===================== */
+.srow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border-radius:10px;border-bottom:1px solid var(--line);cursor:pointer}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:var(--surface-2)}
+.rk{font-family:var(--num);font-size:11px;color:var(--dim2);width:20px;flex:none;letter-spacing:.02em}
+.rmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rtop{display:flex;align-items:baseline;gap:6px;min-width:0}
+.rtop b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtop small{font-size:10.5px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--num)}
+.rbot{display:flex;align-items:center;gap:4px 8px;font-size:10.5px;color:var(--dim2);white-space:nowrap;flex-wrap:wrap}
+.rbot b{font-family:var(--num);font-weight:600;color:var(--dim);font-size:11px}
+.rside{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+.rside b{font-family:var(--num);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.rside small{font-family:var(--num);font-size:10px;color:var(--dim2)}
+.star{font-style:normal;color:var(--gold);font-size:10px;margin-left:4px}
+.lbs{display:inline-flex;gap:2px}
+.lb{font-family:var(--num);font-size:8.5px;line-height:1;padding:2px 3px;border-radius:4px;background:var(--surface-3);color:var(--dim2);font-style:normal}
+.lb.on{background:var(--accent-soft);color:var(--accent)}
+
+/* ===================== 板块 ===================== */
+.secbar{display:block;height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:5px}
+.secbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(240,189,106,.35),var(--gold))}
+.stag{display:inline-block;font-size:9.5px;padding:1px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap;flex:none;font-family:var(--sans)}
+.stag.gold{background:var(--gold-soft);color:var(--gold)}
+.moreline{padding:10px 4px;text-align:center;font-size:11px;color:var(--dim2)}
+
+/* ===================== 数据条 / 页脚 ===================== */
+.datastrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:14px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.dskv{display:flex;flex-direction:column;gap:1px}
+.dskv span{font-size:10px;color:var(--dim2);letter-spacing:.04em}
+.dskv b{font-family:var(--num);font-size:12.5px;font-weight:600;color:var(--dim)}
+.dsbtn{margin-left:auto;font-size:11.5px;color:var(--accent);white-space:nowrap}
+.foot{max-width:1180px;margin:0 auto;padding:18px 18px 26px;font-size:10.5px;color:var(--dim2);text-align:center;line-height:1.8}
+@media(max-width:899px){.foot{padding-bottom:96px}}
+
+/* ===================== 筛选 ===================== */
+.filt{padding:14px 18px}
+.frow{display:flex;align-items:center;gap:12px;padding:7px 0;flex-wrap:wrap}
+.flabel{font-size:12px;color:var(--dim);width:96px;flex:none;display:flex;align-items:baseline;gap:4px}
+.flabel span{font-family:var(--num);color:var(--dim2);font-size:10.5px}
+.seg{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{font-family:var(--num);font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:9px;color:var(--dim);white-space:nowrap;transition:background .12s,color .12s}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(107,182,255,.28)}
+html[data-theme="light"] .seg button.on{box-shadow:inset 0 0 0 1px rgba(31,111,235,.28)}
+.seg.togs button{font-family:var(--sans);font-size:12px;padding:6px 12px}
+.blockpill{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:12.5px;font-weight:700}
+.blockpill button{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08);color:inherit;display:grid;place-items:center;font-size:14px;line-height:1}
+.fhint{font-size:11px;color:var(--dim2);margin-top:6px;line-height:1.7}
+.resbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 2px 10px}
+.rescount{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.rescount b{font-family:var(--num);font-size:34px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.rescount span{font-size:12px;color:var(--dim)}
+.rescount small{font-size:11px;color:var(--dim2);margin-left:4px}
+.restools{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:240px;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:150px;max-width:260px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--dim2);pointer-events:none}
+.search input{width:100%;padding:9px 12px 9px 33px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--txt);font-size:12.5px;outline:none;font-family:inherit}
+.search input:focus{border-color:var(--accent)}
+.search input::placeholder{color:var(--dim2)}
+.select{padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--txt);font-size:12.5px;font-family:inherit;outline:none}
+.stale{opacity:.55;pointer-events:none;transition:opacity .15s}
+
+/* ===================== 自选汇总 ===================== */
+.wsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(min-width:700px){.wsum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ws{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.ws>span{display:block;font-size:10.5px;color:var(--dim2)}
+.ws>b{font-family:var(--num);font-size:24px;font-weight:600;display:block;margin-top:3px;letter-spacing:-.01em}
+.ws .wsm{display:block;font-size:10.5px;color:var(--dim2);margin-top:2px}
+.ws .wsm.up{color:var(--up)}
+
+/* ===================== 空 / 加载 / 错误 ===================== */
+.loading{padding:64px 20px;text-align:center;color:var(--dim2);font-size:12px}
+.spinner{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{padding:32px 16px;text-align:center;color:var(--dim);font-size:12.5px}
+.empty .eic{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--dim2);font-size:18px;font-family:var(--num)}
+.empty b{display:block;color:var(--txt);font-size:14px;margin-bottom:4px}
+.empty p{margin:0 0 6px;line-height:1.8}
+.state-card{max-width:560px;margin:56px auto;text-align:center;padding:34px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.state-ic{width:46px;height:46px;border-radius:50%;background:var(--up-soft);color:var(--up);display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:20px;margin:0 auto 12px}
+.state-card h2{margin:0 0 6px;font-size:18px}
+.state-msg{font-family:var(--num);font-size:12px;color:var(--up);word-break:break-word;margin:0 0 12px}
+.state-hint{font-size:12px;color:var(--dim);line-height:1.8;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--txt);font-size:12.5px;font-weight:600}
+.btn.primary{background:var(--accent-2);border-color:transparent;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+
+/* ===================== 个股抽屉 ===================== */
+.sheet{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s linear .3s}
+.sheet.open{visibility:visible;opacity:1;transition:opacity .25s ease,visibility 0s}
+.sheet::before{content:"";position:absolute;inset:0;background:rgba(2,6,14,.62);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+html[data-theme="light"] .sheet::before{background:rgba(40,50,70,.35)}
+.sheet-panel{position:relative;z-index:1;width:min(620px,100%);height:100%;background:var(--bg-elev);border-left:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;transform:translateX(40px);opacity:.6;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.sheet.open .sheet-panel{transform:none;opacity:1}
+@media(max-width:760px){
+  .sheet{align-items:flex-end}
+  .sheet-panel{width:100%;height:93%;border-left:0;border-top:1px solid var(--line);border-radius:24px 24px 0 0;transform:translateY(50px)}
+  .sheet-hd{padding-top:22px}
+}
+.sheet-hd{position:relative;display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line);flex:none}
+.sh-tt{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sh-tt .shName{font-size:19px;font-weight:800;letter-spacing:.01em}
+.sh-tt .shSub{font-size:11.5px;color:var(--dim2);font-family:var(--num)}
+.sheet-body{flex:1;overflow-y:auto;padding:16px 16px calc(30px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pricebox{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pricebig{display:flex;align-items:baseline;gap:10px}
+.pricebig b{font-family:var(--num);font-size:44px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.pricebig span{font-family:var(--num);font-size:16px;font-weight:600}
+.sbadges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);font-size:10.5px;color:var(--dim);font-weight:600;white-space:nowrap}
+.badge.gold{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.subnote{font-size:11px;color:var(--dim2);line-height:1.7;margin-top:4px}
+.ssec{margin-top:18px}
+.ssec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ssec-h h4{margin:0;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+.ssec-h h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.ssec-r{font-size:10.5px;color:var(--dim2)}
+.chk{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:6px}
+.chk-ic{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;font-family:var(--num);background:var(--surface-3);color:var(--dim2)}
+.chk.ok .chk-ic{background:var(--accent-soft);color:var(--accent)}
+.chk-t{flex:1;min-width:0}
+.chk-t b{display:block;font-size:12.5px}
+.chk-t b i{font-style:normal;font-family:var(--num);font-size:10px;color:var(--dim2);border:1px solid var(--line);padding:1px 4px;border-radius:5px;margin-right:4px;font-weight:600}
+.chk-t small{display:block;font-size:10.5px;color:var(--dim2)}
+.chk-v{font-family:var(--num);font-size:12px;font-weight:600;color:var(--txt);white-space:nowrap;text-align:right}
+.chk.no .chk-v{color:var(--dim2)}
+.chk.no .chk-ic{color:var(--dim2);background:var(--surface-3)}
+.radar-wrap{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;justify-content:center}
+.radar{width:100%;max-width:280px;height:auto;display:block}
+.pos-top{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim2);margin-bottom:6px}
+.pos-top b{font-family:var(--num);color:var(--dim);font-weight:600}
+.postrack{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--down-soft),var(--surface-2) 50%,var(--up-soft))}
+.postrack i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg-elev);transform:translate(-50%,-50%)}
+.posfoot{display:flex;justify-content:space-between;font-size:10px;color:var(--dim2);margin-top:5px;font-family:var(--num)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0}
+.mcell span{display:block;font-size:10.5px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcell b{display:block;font-family:var(--num);font-size:15.5px;font-weight:600;margin-top:2px;white-space:nowrap}
+.gscoreline{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim2);margin-bottom:8px}
+.gdots i{width:7px;height:7px;border-radius:50%;background:var(--surface-3);display:inline-block;margin-right:3px}
+.gdots i.on{background:var(--gold)}
+.growth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gq{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.gq .gqd{font-family:var(--num);font-size:10px;color:var(--dim2);letter-spacing:.03em;margin-bottom:5px}
+.gq .gr{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:10.5px;color:var(--dim2);margin-top:3px}
+.gq .gr b{font-family:var(--num);font-size:12px;font-weight:600;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:4px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--dim);line-height:1.3}
+.tag.block:hover{color:var(--gold);border-color:var(--gold)}
+.footnote{font-size:10.5px;color:var(--dim2);line-height:1.8;margin-top:18px;padding-top:12px;border-top:1px dashed var(--line)}
+.defs{margin:0;display:flex;flex-direction:column;gap:8px}
+.defs>div{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.defs dt{font-size:12px;font-weight:700;margin-bottom:2px}
+.defs dd{margin:0;font-size:11.5px;line-height:1.8;color:var(--dim)}
+.limits{margin:0;padding:0 0 0 18px;font-size:11.5px;line-height:1.9;color:var(--dim)}
+.limits li{margin-bottom:2px}
+
+/* ===================== toast ===================== */
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,10px);background:var(--txt);color:var(--bg);font-size:12px;font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){.toast{bottom:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 手机窄屏：涨跌平三连数字用整行卡片，避免手机系统字体更宽时被裁切 */
+@media(max-width:540px){
+  .hstat:first-child,.hstat:last-child{grid-column:1/-1}
+  .hstat .hv{flex-wrap:wrap;row-gap:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hd">
+    <a class="brand" href="#/overview" aria-label="MR.牛 驾驶舱 首页">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16.5 9 11l3.5 3.2L20 6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6.5" r="2.2" fill="#f0bd6a"/></svg></span>
+      <span class="bt"><b>MR.牛<em>·</em>驾驶舱</b><small>MARKET COCKPIT</small></span>
+    </a>
+    <nav class="tnav" aria-label="主导航">
+      <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></svg>总览</a>
+      <a href="#/screen" data-nav="screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v5l-4 2v-7z"/></svg>漏斗选股</a>
+      <a href="#/sectors" data-nav="sectors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>板块 RPS</a>
+      <a href="#/watch" data-nav="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>自选</a>
+    </nav>
+    <div class="sp"></div>
+    <div class="tools">
+      <span class="status"><i class="dot" id="dot"></i><span id="statusTxt">连接中…</span></span>
+      <button type="button" class="ib" id="btnRefresh" title="刷新数据" aria-label="刷新数据"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button>
+      <button type="button" class="ib" id="btnInfo" title="数据口径与限制" aria-label="数据口径与限制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r=".7" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" class="ib" id="btnTheme" title="切换深浅主题" aria-label="切换深浅主题"></button>
+      <a class="ib" id="btnHub" href="../" title="返回工作台" aria-label="返回工作台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10 20v-5h4v5"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="main">
+  <div class="loading"><span class="spinner"></span><p>正在载入驾驶舱…</p></div>
+</main>
+
+<footer class="foot">MR.牛 · 驾驶舱 — 本地只读快照 · 仅供筛选与定位，不构成投资建议</footer>
+
+<nav class="bnav" aria-label="底部导航">
+  <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></svg><span>总览</span></a>
+  <a href="#/screen" data-nav="screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v5l-4 2v-7z"/></svg><span>选股</span></a>
+  <a href="#/sectors" data-nav="sectors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>板块</span></a>
+  <a href="#/watch" data-nav="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg><span>自选</span></a>
+</nav>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="sheet-hd">
+      <div class="sh-tt" id="shTitle"></div>
+      <button type="button" class="ib" id="shClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sheet-body" id="shBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.__MRN_STATIC__ = true; window.__MRN_BUILD__ = '3927607a3608ecb4';</script>
+<script>
+'use strict';
+/* ===================== 基础工具 ===================== */
+const $ = (s, root) => (root || document).querySelector(s);
+const $$ = (s, root) => Array.from((root || document).querySelectorAll(s));
+const TOK = (() => {
+  const t = new URLSearchParams(location.search).get('t');
+  if (t) { try { localStorage.setItem('mrn_tok', t); } catch (e) {} return t; }
+  try { return localStorage.getItem('mrn_tok') || ''; } catch (e) { return ''; }
+})();
+const STATIC = !!window.__MRN_STATIC__;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const isNum = v => v !== null && v !== undefined && v !== '' && !isNaN(v);
+const cls = v => (v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'));
+const f0 = v => isNum(v) ? Math.round(Number(v)).toLocaleString('zh-CN') : '—';
+const f1 = v => isNum(v) ? Number(v).toFixed(1) : '—';
+const f2 = v => isNum(v) ? Number(v).toFixed(2) : '—';
+const fi = v => isNum(v) ? Math.round(Number(v)).toLocaleString('zh-CN') : '—';
+const pc = v => isNum(v) ? (Number(v) > 0 ? '+' : '') + Number(v).toFixed(2) + '%' : '—';
+const f2k = v => isNum(v) ? Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
+const money = v => { if (!isNum(v)) return '—'; const a = Math.abs(v);
+  if (a >= 1e12) return (v / 1e12).toFixed(2) + '万亿';
+  if (a >= 1e8) return (v / 1e8).toFixed(1) + '亿';
+  if (a >= 1e4) return (v / 1e4).toFixed(0) + '万';
+  return String(Math.round(v)); };
+const mcap = v => { if (!isNum(v)) return '—'; return Math.abs(v) >= 10000 ? (v / 10000).toFixed(2) + '万亿' : Number(v).toFixed(1) + '亿'; };
+const fmtTradeDate = s => { if (!s) return '—'; const x = String(s); return /^\d{8}$/.test(x) ? x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8) : x.slice(0, 10); };
+const wdOf = s => { if (!s || !/^\d{8}$/.test(String(s))) return ''; const x = String(s); const d = new Date(+x.slice(0, 4), +x.slice(4, 6) - 1, +x.slice(6, 8)); return '周' + '日一二三四五六'[d.getDay()]; };
+const timeStr = (d) => (d || new Date()).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+const greet = () => { const h = new Date().getHours(); return h < 5 ? '夜深了' : h < 9 ? '早安' : h < 12 ? '上午好' : h < 14 ? '午安' : h < 18 ? '下午好' : '晚上好'; };
+const parseArr = v => { if (Array.isArray(v)) return v; if (typeof v === 'string' && v.trim()) { try { const x = JSON.parse(v); return Array.isArray(x) ? x : []; } catch (e) { return []; } } return []; };
+const qLabel = d => { if (!d) return '—'; const s = String(d); const m = +s.slice(5, 7); return s.slice(2, 4) + 'Q' + Math.ceil(m / 3); };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ===================== 静态快照模式（GitHub Pages 公开版） ===================== */
+const _sCache = new Map();
+function _sjson(name) {
+  if (!_sCache.has(name)) {
+    const p = fetch('data/' + name + '.json', { cache: 'no-store' }).then(r => {
+      if (!r.ok) throw new Error('快照数据缺失：' + name + '（HTTP ' + r.status + '）');
+      return r.json();
+    });
+    _sCache.set(name, p);
+    p.catch(() => _sCache.delete(name));
+  }
+  return _sCache.get(name);
+}
+function _sScreen(d, q) {
+  const rps = Number(q.get('rps') ?? 90);
+  const near = Number(q.get('near') ?? 10);
+  const ma = (q.get('ma') ?? '1') === '1';
+  const inst = (q.get('inst') ?? '1') === '1';
+  let sort = q.get('sort') || 'score';
+  if (!['score', 'rps250', 'dist_high', 'pct_chg'].includes(sort)) sort = 'score';
+  const limit = Math.min(300, Math.max(1, parseInt(q.get('limit') || '80', 10) || 80));
+  const block = (q.get('block') || '').trim();
+  let rows = d.rows || [];
+  if (block) { const set = new Set(d.blocks[block] || []); rows = rows.filter(r => set.has(r.code)); }
+  const scanned = rows.length;
+  const out = rows.filter(r => {
+    if (String(r.name || '').includes('ST') || !r.close) return false;
+    const a = (r.rps250 || 0) >= rps;
+    // 与在线版 server.py 修复后的逻辑一致：dist_high 为 0（正好创 250 日新高）属于「距高 near% 以内」
+    const b = (r.dist_high == null ? -999 : r.dist_high) >= -near;
+    const c = ma ? !!r.l3 : true;
+    const dd = inst ? !!r.l4 : true;
+    return a && b && c && dd;
+  });
+  const KEY = { score: x => x.score || -999, rps250: x => x.rps250 || -999, dist_high: x => x.dist_high ?? -999, pct_chg: x => x.pct_chg ?? -999 };
+  const key = KEY[sort];
+  out.sort((a, b) => key(b) - key(a));
+  return { params: { rps, near, ma, inst, block, sort }, count: out.length, scanned, rows: out.slice(0, limit), shown: Math.min(out.length, limit) };
+}
+async function staticApi(path) {
+  const qi = path.indexOf('?');
+  const p = qi >= 0 ? path.slice(0, qi) : path;
+  const q = new URLSearchParams(qi >= 0 ? path.slice(qi + 1) : '');
+  if (p === '/api/overview') return _sjson('overview');
+  if (p === '/api/meta') return _sjson('meta');
+  if (p === '/api/sectors') {
+    const d = await _sjson('sectors');
+    const n = Math.max(0, parseInt(q.get('n') || '40', 10) || 40);
+    return { count: d.count, rows: (d.rows || []).slice(0, n) };
+  }
+  if (p === '/api/screen') return _sScreen(await _sjson('stocks'), q);
+  if (p === '/api/stock') {
+    const code = q.get('code') || '';
+    const d = await _sjson('stocks');
+    const all = d.rows || [];
+    const by = new Map(all.map(x => [x.code, x]));
+    const r = by.get(code);
+    if (!r) throw new Error('快照里没有这只股票：' + code);
+    const peers = (r.peers || []).map(p => {
+      if (p && typeof p === 'object') return p;
+      const x = by.get(p);
+      return x ? { code: x.code, name: x.name, pct: x.pct_chg, rps250: x.rps250 } : null;
+    }).filter(Boolean);
+    return Object.assign({}, r, { peers });
+  }
+  if (p === '/api/watchlist') return { count: 0, rows: [], hidden: true };
+  if (p === '/api/health') { const m = await _sjson('meta'); return { ok: true, static: true, trade_date: m.trade_date, rows: m.rows || m.universe }; }
+  throw new Error('静态模式不支持的接口：' + p);
+}
+
+async function api(path) {
+  if (STATIC) return staticApi(path);
+  let url = path;
+  if (TOK) url += (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + encodeURIComponent(TOK);
+  const r = await fetch(url, { cache: 'no-store' });
+  if (r.status === 401) throw new Error('需要访问口令（请在链接后加 ?t=口令）');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+function setConn(ok, txt) {
+  const d = $('#dot'); if (d) d.className = 'dot' + (ok ? '' : ' err');
+  const t = $('#statusTxt'); if (t) t.textContent = txt;
+}
+const loaderHtml = (txt) => `<div class="loading"><span class="spinner"></span><p>${esc(txt || '正在读取本地数据…')}</p></div>`;
+
+let toastT = null;
+function toast(msg) {
+  const el = $('#toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ===================== 主题 ===================== */
+const THEME_KEY = 'mrn_theme';
+const svgSun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';
+const svgMoon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+const curTheme = () => document.documentElement.dataset.theme || 'dark';
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  const m = $('#metaTheme'); if (m) m.setAttribute('content', t === 'dark' ? '#070b14' : '#f2efe6');
+  const b = $('#btnTheme');
+  if (b) { b.innerHTML = t === 'dark' ? svgSun : svgMoon; b.title = t === 'dark' ? '切换到浅色主题' : '切换到深色主题'; }
+}
+
+/* ===================== 状态与路由 ===================== */
+const DEFAULTS = { rps: 90, near: 10, ma: 1, inst: 1, block: '', sort: 'score', q: '' };
+const NAV_LABEL = { overview: '总览', screen: '漏斗选股', sectors: '板块 RPS', watch: '自选' };
+const state = {
+  view: '', meta: null,
+  params: { ...DEFAULTS },
+  screenRows: [], screenCount: 0, screenShown: 0, screenScanned: null,
+  sectorsAll: null, sectorFilter: 'all', sectorQ: '',
+  watchRows: [], watchSort: 'default', watchQ: '',
+  currentStock: null, infoOpen: false, lastLoaded: 0,
+};
+let goSeq = 0, screenReqId = 0, refreshing = false;
+
+function syncNav() {
+  $$('[data-nav]').forEach(a => {
+    const on = a.dataset.nav === state.view;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  const v = state.view;
+  document.title = (!v || v === 'overview') ? 'MR.牛 · 驾驶舱' : (NAV_LABEL[v] || '') + ' · MR.牛 · 驾驶舱';
+}
+
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const m = h.match(/^stock\/(.+)$/);
+  if (m) return { kind: 'stock', code: decodeURIComponent(m[1]) };
+  return { kind: 'view', view: (STATIC ? ['overview', 'screen', 'sectors'] : ['overview', 'screen', 'sectors', 'watch']).includes(h) ? h : 'overview' };
+}
+
+async function route() {
+  const r = parseHash();
+  if (r.kind === 'stock') {
+    if (!state.view) await go('overview', true);
+    showStock(r.code);
+    return;
+  }
+  if (state.infoOpen || state.currentStock) closeSheet(false);
+  if (r.view !== state.view) { await go(r.view); return; }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.addEventListener('hashchange', route);
+
+async function go(v, silent) {
+  const seq = ++goSeq;
+  state.view = v;
+  syncNav();
+  if (!silent) {
+    window.scrollTo(0, 0);
+    $('#main').innerHTML = loaderHtml('正在读取本地数据…');
+  }
+  try {
+    if (v === 'overview') await renderOverview(seq);
+    else if (v === 'screen') await renderScreen(seq);
+    else if (v === 'sectors') await renderSectors(seq);
+    else if (v === 'watch') await renderWatch(seq);
+    if (seq !== goSeq) return false;
+    state.lastLoaded = Date.now();
+    if (!silent) setConn(true, STATIC ? '公开快照 · ' + fmtTradeDate((state.meta || {}).trade_date || '') : '已更新 ' + timeStr());
+    return true;
+  } catch (e) {
+    if (seq !== goSeq) return false;
+    if (silent) { toast('刷新失败：' + (e.message || e)); setConn(false, '连接失败'); }
+    else renderError(e);
+    return false;
+  }
+}
+
+function renderError(e) {
+  const v = state.view;
+  const isFile = location.protocol === 'file:';
+  const online = 'http://192.168.3.88:8901/';
+  const hint = isFile
+    ? `你打开的是「绿联 App 里的 index.html 文件预览」（file://），它取不到数据。请看板改用手机浏览器地址栏打开：<b>${online}</b>（手机和 NAS 连同一个 Wi-Fi）。`
+    : `看板服务在 NAS 上：请确认手机和 NAS 在同一个 Wi-Fi，并在浏览器地址栏直接打开 <b>${online}</b>；不要在绿联 App 的文件列表里点开 index.html（那是文件预览，取不到数据）。`;
+  const action = isFile
+    ? `<a class="btn primary" href="${online}#/overview">用浏览器打开在线看板 →</a>`
+    : `<button type="button" class="btn primary" id="btnRetry">重新加载</button>`;
+  $('#main').innerHTML = `<div class="state-card">
+    <div class="state-ic">!</div>
+    <h2>数据没有取到</h2>
+    <p class="state-msg">${esc(e && e.message ? e.message : e)}</p>
+    <p class="state-hint">${hint}</p>
+    ${action}
+  </div>`;
+  const b = $('#btnRetry'); if (b) b.onclick = () => go(v);
+  setConn(false, '连接失败');
+}
+
+async function refreshNow(showToast) {
+  if (!state.view || refreshing) return;
+  if (STATIC) _sCache.clear();
+  refreshing = true;
+  const btn = $('#btnRefresh'); if (btn) btn.classList.add('spin');
+  let ok = false;
+  try {
+    if (state.view === 'screen') ok = await loadScreenResults(goSeq);
+    else ok = await go(state.view, true);
+  } finally {
+    refreshing = false;
+    if (btn) btn.classList.remove('spin');
+  }
+  if (ok) { state.lastLoaded = Date.now(); setConn(true, STATIC ? '公开快照 · ' + fmtTradeDate((state.meta || {}).trade_date || '') : '已更新 ' + timeStr()); if (showToast) toast('已更新'); }
+  else if (showToast) toast('刷新失败，请稍后再试');
+}
+
+/* ===================== 事件委托 ===================== */
+document.addEventListener('click', e => {
+  const info = e.target.closest('[data-info]');
+  if (info) { e.preventDefault(); openInfo(); return; }
+  const stock = e.target.closest('[data-stock]');
+  if (stock) { e.preventDefault(); openStock(stock.dataset.stock); return; }
+  const block = e.target.closest('[data-block]');
+  if (block) { e.preventDefault(); gotoBlock(block.dataset.block); return; }
+});
+
+function openStock(code) {
+  const target = '#/stock/' + encodeURIComponent(code);
+  if (location.hash === target) showStock(code);
+  else location.hash = target;
+}
+
+function gotoBlock(name) {
+  state.params = { ...DEFAULTS, block: name };
+  if (location.hash === '#/screen') go('screen');
+  else location.hash = '#/screen';
+}
+
+/* ===================== 抽屉 ===================== */
+function closeSheet(restoreHash) {
+  const sh = $('#sheet');
+  if (!sh || !sh.classList.contains('open')) return;
+  sh.classList.remove('open');
+  sh.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('lock');
+  const wasStock = !!state.currentStock;
+  state.currentStock = null;
+  state.infoOpen = false;
+  if (restoreHash !== false && wasStock && location.hash.indexOf('#/stock/') === 0) {
+    history.replaceState(null, '', '#/' + (state.view || 'overview'));
+  }
+  syncNav();
+}
+
+function openInfo() {
+  if (state.currentStock) { history.replaceState(null, '', '#/' + (state.view || 'overview')); state.currentStock = null; }
+  state.infoOpen = true;
+  const m = state.meta || {};
+  $('#shTitle').innerHTML = '<span class="shName">数据口径</span><span class="shSub">DATA NOTES</span>';
+  $('#shBody').innerHTML = `
+    <div class="ssec" style="margin-top:2px">
+      <div class="ssec-h"><h4>数据日期（最新快照）</h4></div>
+      <div class="mgrid">
+        <div class="mcell"><span>行情快照</span><b>${fmtTradeDate(m.trade_date)}</b></div>
+        <div class="mcell"><span>股票基础资料</span><b>${(m.stock_meta_at || '—').slice(0, 10)}</b></div>
+        <div class="mcell"><span>财务成长评分</span><b>${(m.fundamentals_at || '—').slice(0, 10)}</b></div>
+        <div class="mcell"><span>北向持股</span><b>${(m.northbound_at || '—').slice(0, 10)}</b></div>
+        <div class="mcell"><span>股票数</span><b>${fi(m.universe)} 只</b></div>
+        <div class="mcell"><span>数据源</span><b>本地 rps.db</b></div>
+      </div>
+    </div>
+    <div class="ssec">
+      <div class="ssec-h"><h4>指标口径</h4></div>
+      <dl class="defs">
+        <div><dt>市场温度（上涨占比）</dt><dd>上涨家数 ÷ (上涨 + 下跌 + 平盘) × 100，四舍五入取整。≥75 过热 / ≥55 偏暖 / ≥35 分歧 / &lt;35 冰点，仅描述当日盘面，不是买卖信号。</dd></div>
+        <div><dt>陶博士四层漏斗</dt><dd>L1：RPS250 ≥ 90　｜　L2：距 250 日收盘最高 ≤ 10%　｜　L3：收盘 &gt; MA50 &gt; MA150　｜　L4：北向持股 &gt; 0 或 成长评分 ≥ 3。<br>「四层全过」= 同时满足四层；漏斗逐层在上层之内计数，所以只会越筛越少。</dd></div>
+        <div><dt>综合分</dt><dd>RPS250×0.40 + RPS50×0.25 + RPS20×0.15 + 成长评分×4 + 北向持股×0.50。只在同一次筛选里用来排序，不是收益预测。</dd></div>
+        <div><dt>RPS（相对强度百分位）</dt><dd>0–100，越高说明相对越强（rps-desktop 本地口径）。「板块 RPS」是板块指数对应的同口径指标（5 / 10 / 20 / 50 日）。</dd></div>
+        <div><dt>成长评分 0–5</dt><dd>五条规则：① 单季净利同比 ≥ 20%；② 近三季均值 ≥ 20%；③ 年度累计净利同比 ≥ 20%；④ 年度均值 ≥ 20%；⑤ 单季营收同比 ≥ 15% 或年度营收同比 ≥ 15%。</dd></div>
+        <div><dt>单季净利 / 营收同比</dt><dd>最近 3 个季度的单季度归母净利 / 营收同比（%）。</dd></div>
+        <div><dt>量能比 · 北向持股</dt><dd>量能比 = 当日成交量 ÷ 近 10 日最大成交量；北向持股 = 北向持股比例（%），按季度披露。</dd></div>
+        <div><dt>板块与成分</dt><dd>板块 RPS 来自本地快照的 block_rps；点板块后筛选用本地 blocks / block_members 表的成分股。</dd></div>
+      </dl>
+    </div>
+    <div class="ssec">
+      <div class="ssec-h"><h4>已知限制</h4></div>
+      <ul class="limits">
+        <li>行情只有最新一个交易日的全市场快照，没有历史 K 线序列 —— 所以没有走势迷你图。</li>
+        <li>基础资料、财务成长评分是月度更新（见上面的日期），会滞后；北向持股是季度披露。看个股逻辑请回财报原文。</li>
+        <li>筛选只描述「当前快照的强度、位置、形态」，不预测未来。</li>
+        <li>服务端 60 秒缓存；点右上角刷新即重新读取本地 rps.db。</li>
+        <li>本看板只做筛选与定位，不构成投资建议。</li>
+      </ul>
+    </div>`;
+  const sh = $('#sheet');
+  sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lock');
+}
+
+/* ===================== 总览 ===================== */
+function topRow(r, i) {
+  const c = cls(r.pct_chg);
+  return `<button type="button" class="srow" data-stock="${esc(r.code)}">
+    <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+    <span class="rmain">
+      <span class="rtop"><b>${esc(r.name)}${r.pass ? '<i class="star">✦</i>' : ''}</b><small>${esc(r.code)} · ${esc(r.industry || '—')}</small></span>
+      <span class="rbot"><span>RPS250 <b>${f2(r.rps250)}</b></span><span>距高 <b>${f2(r.dist_high)}%</b></span><span>综合 <b>${f1(r.score)}</b></span></span>
+    </span>
+    <span class="rside"><b class="${c}">${pc(r.pct_chg)}</b><small>${f2(r.close)}</small></span>
+  </button>`;
+}
+
+function sectorBtn(s, i, showTag) {
+  const main = s.rps5 >= 90 && s.rps20 >= 90;
+  const short = s.rps5 >= 90 && s.rps20 < 90;
+  const tag = showTag ? (main ? '<span class="stag gold">趋势主线</span>' : (short ? '<span class="stag">短线异动</span>' : '')) : '';
+  return `<button type="button" class="srow secrow" data-block="${esc(s.name)}">
+    <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+    <span class="rmain">
+      <span class="rtop"><b>${esc(s.name)}</b>${tag}<small>20日 ${f1(s.rps20)}</small></span>
+      <span class="secbar"><i style="width:${Math.max(2, Math.min(100, Number(s.rps5) || 0))}%"></i></span>
+    </span>
+    <span class="rside"><b class="gold">${f0(s.rps5)}</b><small>RPS5</small></span>
+  </button>`;
+}
+
+function dataStripHtml(m) {
+  m = m || {};
+  return `<section class="datastrip span12">
+    <div class="dskv"><span>行情快照</span><b>${fmtTradeDate(m.trade_date)}</b></div>
+    <div class="dskv"><span>基础资料</span><b>${(m.stock_meta_at || '—').slice(0, 10)}</b></div>
+    <div class="dskv"><span>财务成长</span><b>${(m.fundamentals_at || '—').slice(0, 10)}</b></div>
+    <div class="dskv"><span>北向持股</span><b>${(m.northbound_at || '—').slice(0, 10)}</b></div>
+    <button type="button" class="dsbtn" data-info>数据口径与限制 →</button>
+  </section>`;
+}
+
+async function renderOverview(seq) {
+  const [ov, wl, secs, top] = await Promise.all([
+    api('/api/overview'), api('/api/watchlist'), api('/api/sectors?n=600'), api('/api/screen?limit=5'),
+  ]);
+  if (seq !== goSeq) return;
+  state.meta = ov.meta || null;
+  state.sectorsAll = secs.rows || [];
+  const st = ov.stats || {}, fn = ov.funnel || {};
+  const temp = clamp(Number(ov.temperature) || 0, 0, 100);
+  const tl = temp >= 75 ? { t: '过热', c: 'var(--up)', s: 'var(--up-soft)' }
+    : temp >= 55 ? { t: '偏暖', c: 'var(--gold)', s: 'var(--gold-soft)' }
+    : temp >= 35 ? { t: '分歧', c: 'var(--accent)', s: 'var(--accent-soft)' }
+    : { t: '冰点', c: 'var(--down)', s: 'var(--down-soft)' };
+  const idxs = ov.indexes || [];
+  const n20 = idxs.filter(i => i.sg20 === '多').length;
+  const n50 = idxs.filter(i => i.sg50 === '多').length;
+  const n250 = idxs.filter(i => i.sg250 === '多').length;
+  const dateStr = fmtTradeDate(st.trade_date);
+  const wd = wdOf(st.trade_date);
+
+  const idxCards = idxs.map(i => {
+    const c = cls(i.pct_chg);
+    const arrow = i.pct_chg > 0 ? '▲' : (i.pct_chg < 0 ? '▼' : '·');
+    const mp = (lbl, sg) => `<span class="ma${sg === '多' ? ' on' : ''}" title="${lbl}日线：${sg === '多' ? '站上（多头）' : '跌破（空头）'}">${lbl}</span>`;
+    return `<div class="idx">
+      <div class="idx-top"><span class="idx-name">${esc(i.name)}</span><span class="idx-code">${esc(i.symbol || '')}</span></div>
+      <div class="idx-main"><span class="idx-val">${f2k(i.close)}</span><span class="idx-pct ${c}"><i class="ar">${arrow}</i>${pc(i.pct_chg)}</span></div>
+      <div class="idx-mas">${mp('20', i.sg20)}${mp('50', i.sg50)}${mp('250', i.sg250)}</div>
+    </div>`;
+  }).join('');
+
+  const fsteps = [
+    ['01', '全市场', fn.all || 0],
+    ['02', 'RPS250 ≥ 90', fn.l1 || 0],
+    ['03', '距 250 日高 ≤ 10%', fn.l2 || 0],
+    ['04', '多头排列', fn.l3 || 0],
+    ['05', '四层全过', fn.pass || 0],
+  ];
+  const maxV = fsteps[0][2] || 1;
+  const fhtml = fsteps.map(([k, n, v], i) => {
+    const w = Math.max(1.5, v / maxV * 100);
+    return `<div class="fstep${i === 4 ? ' gold' : ''}">
+      <div class="fstep-top"><span class="fstep-idx">${k}</span><span class="fstep-name">${n}</span><span class="fstep-val">${fi(v)}<small>${(v / maxV * 100).toFixed(1)}%</small></span></div>
+      <div class="fstep-tr"><i style="width:${w.toFixed(1)}%"></i></div>
+    </div>`;
+  }).join('');
+
+  const wrows = (wl.rows || []).filter(r => r.close != null);
+  const wup = wrows.filter(r => r.pct_chg > 0).length;
+  const wdown = wrows.filter(r => r.pct_chg < 0).length;
+  const wtop = wrows.slice().sort((a, b) => (b.pct_chg ?? -999) - (a.pct_chg ?? -999)).slice(0, 5);
+  const secRows = secs.rows || [];
+  const mainSec = secRows.filter(s => s.rps5 >= 90 && s.rps20 >= 90).length;
+  const passRows = top.rows || [];
+
+  $('#main').innerHTML = `
+    <div class="pagehead">
+      <div class="eyebrow">MARKET COCKPIT · ${dateStr}</div>
+      <h1>${greet()}，牛老师。</h1>
+      <p class="lede">${dateStr} ${wd} 收盘 · 全市场 ${fi(st.universe)} 只 · 先看温度，再看漏斗</p>
+    </div>
+    <div class="grid">
+      <section class="card hero span7">
+        <div>
+          <div class="eyebrow">MARKET TEMPERATURE · 市场温度</div>
+          <div class="hero-big">
+            <span class="tnum" style="color:${tl.c}">${Math.round(temp)}</span><span class="tunit">°</span>
+            <span class="tchip" style="color:${tl.c};background:${tl.s}">${tl.t}</span>
+          </div>
+          <div class="hero-sub">上涨占比 = 上涨家数 ÷ (涨 + 跌 + 平) × 100，今天 ${temp}%</div>
+          <div class="thermo-wrap">
+            <div class="thermo"><i style="left:${temp}%"></i></div>
+            <div class="tscale"><span style="left:0">0</span><span style="left:35%">35 分歧</span><span style="left:55%">55 偏暖</span><span style="left:75%">75 过热</span><span style="left:100%">100</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="hgrid">
+            <div class="hstat"><span class="hk">上涨 / 下跌 / 平</span><div class="hv"><b class="up">${fi(st.num_up)}</b><i>/</i><b class="down">${fi(st.num_down)}</b><i>/</i><b class="flat">${fi(st.num_flat)}</b></div></div>
+            <div class="hstat"><span class="hk">涨停 / 跌停</span><div class="hv"><b class="up">${fi(st.limit_up)}</b><i>/</i><b class="down">${fi(st.limit_down)}</b></div></div>
+            <div class="hstat"><span class="hk">个股涨跌中位数</span><div class="hv"><b class="${cls(st.pct_median)}">${pc(st.pct_median)}</b></div></div>
+            <div class="hstat"><span class="hk">两市成交额</span><div class="hv"><b>${money(st.total_amount)}</b></div></div>
+          </div>
+          <div class="readout">今天全市场 <b>${fi(st.num_up)}</b> 家上涨、<b>${fi(st.num_down)}</b> 家下跌，中位涨幅 <b class="${cls(st.pct_median)}">${pc(st.pct_median)}</b>。${fi(st.limit_up)} 家涨停、${fi(st.limit_down)} 家跌停；6 大指数里 <b>${n20}</b> 个站上 20 日线，四层全过 <b class="gold">${fi(fn.pass)}</b> 只。</div>
+        </div>
+      </section>
+
+      <section class="card span5">
+        <div class="card-h"><h3>陶博士四层漏斗<span class="en">FUNNEL</span></h3><span class="more">逐层递进</span></div>
+        ${fhtml}
+        <div class="funnel-foot">
+          <div class="fl">四层全过率<b>${(fn.pass / maxV * 100).toFixed(1)}%</b></div>
+          <a class="cta" href="#/screen" id="goPass">查看 ${fi(fn.pass)} 只 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </section>
+
+      <section class="card span12">
+        <div class="card-h"><h3>关键指数<span class="en">KEY INDEXES</span></h3><span class="more">${idxs.length} 个 · 收盘</span></div>
+        <div class="idx-grid">${idxCards}</div>
+        <div class="hintline">指数下方 20 / 50 / 250 = 均线周期；亮色 = 收盘站上该均线（多头），暗色 = 跌破。今天：20 日线 ${n20}/${idxs.length}，50 日线 ${n50}/${idxs.length}，250 日线 ${n250}/${idxs.length}。</div>
+      </section>
+
+      <section class="card ${STATIC ? 'span12' : 'span6'}">
+        <div class="card-h"><h3>四层全过 · Top 5<span class="en">TOP PASS</span></h3><a class="more" href="#/screen">全部 ${fi(fn.pass)} 只 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="list">${passRows.length ? passRows.map(topRow).join('') : '<div class="empty"><b>当前没有四层全过的股票</b><p>去「漏斗选股」放宽条件看看。</p></div>'}</div>
+      </section>
+
+      ${STATIC ? '' : `<section class="card span6">
+        <div class="card-h"><h3>自选异动<span class="en">WATCHLIST</span></h3><a class="more" href="#/watch">全部 ${fi(wl.count)} 只 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="rbot" style="margin:-4px 0 6px 2px"><span>涨 <b class="up">${wup}</b></span><span>跌 <b class="down">${wdown}</b></span><span>共 <b>${wrows.length}</b> 只有快照</span></div>
+        ${wtop.length ? wtop.map(topRow).join('') : '<div class="empty"><b>自选里还没有有行情的股票</b><p>在 rps-desktop 里加自选，这里会自动出现。</p></div>'}
+      </section>`}
+
+      <section class="card span12">
+        <div class="card-h"><h3>板块风向 · Top 5<span class="en">SECTOR RPS</span></h3><a class="more" href="#/sectors">全部 ${fi(secs.count)} 个 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        ${secRows.length ? secRows.slice(0, 5).map((s, i) => sectorBtn(s, i, false)).join('') : '<div class="empty"><p>暂无板块数据</p></div>'}
+        <div class="hintline">按 5 日 RPS 排名 · 趋势主线（RPS5 与 RPS20 同时 ≥ 90）共 <b class="gold">${mainSec}</b> 个 · 点板块 → 带上成分股去筛</div>
+      </section>
+
+      ${dataStripHtml(state.meta)}
+    </div>`;
+
+  const gp = document.getElementById('goPass');
+  if (gp) gp.addEventListener('click', () => { state.params = { ...DEFAULTS }; });
+}
+
+/* ===================== 漏斗选股 ===================== */
+function screenRow(r, i) {
+  const dots = [r.l1, r.l2, r.l3, r.l4].map((ok, k) => `<i class="lb${ok ? ' on' : ''}" title="L${k + 1} ${ok ? '通过' : '未通过'}">L${k + 1}</i>`).join('');
+  return `<button type="button" class="srow srow-screen" data-stock="${esc(r.code)}">
+    <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+    <span class="rmain">
+      <span class="rtop"><b>${esc(r.name)}${r.pass ? '<i class="star">✦</i>' : ''}</b><small>${esc(r.code)} · ${esc(r.industry || '—')}</small></span>
+      <span class="rbot"><span class="lbs">${dots}</span><span>RPS250 <b>${f2(r.rps250)}</b></span><span>距高 <b>${f2(r.dist_high)}%</b></span><span>综合 <b>${f1(r.score)}</b></span></span>
+    </span>
+    <span class="rside"><b class="${cls(r.pct_chg)}">${pc(r.pct_chg)}</b><small>${f2(r.close)}</small></span>
+  </button>`;
+}
+
+const SORT_LABEL = { score: '综合分', rps250: 'RPS250', dist_high: '距新高', pct_chg: '当日涨幅' };
+
+function screenShellHtml() {
+  const p = state.params;
+  return `
+    <div class="pagehead">
+      <div class="eyebrow">FUNNEL SCREEN</div>
+      <h1>漏斗选股</h1>
+      <p class="lede">陶博士四层漏斗：RPS 强度 → 接近新高 → 多头排列 → 机构认可。改条件，自动重算。</p>
+    </div>
+    <section class="card filt">
+      <div class="frow"><div class="flabel">RPS250 强度<span>≥</span></div>
+        <div class="seg">${[90, 80, 70].map(v => `<button type="button" data-rps="${v}" class="${+p.rps === v ? 'on' : ''}">${v}</button>`).join('')}</div>
+      </div>
+      <div class="frow"><div class="flabel">距 250 日高<span>≤</span></div>
+        <div class="seg">${[3, 10, 20].map(v => `<button type="button" data-near="${v}" class="${+p.near === v ? 'on' : ''}">${v}%</button>`).join('')}</div>
+      </div>
+      <div class="frow"><div class="flabel">附加条件</div>
+        <div class="seg togs">
+          <button type="button" data-tog="ma" class="${p.ma ? 'on' : ''}">多头排列</button>
+          <button type="button" data-tog="inst" class="${p.inst ? 'on' : ''}">机构认可</button>
+        </div>
+      </div>
+      <div class="frow" id="blockRow" ${p.block ? '' : 'hidden'}>
+        <div class="flabel">板块</div>
+        <div class="blockpill"><span id="blockName">${esc(p.block || '')}</span><button type="button" id="blockClear" aria-label="清除板块过滤">×</button></div>
+      </div>
+      <div class="fhint">默认 = 四层全过。放宽条件后命中会更多。也可以去「板块 RPS」页点一个板块，带到这里筛它的成分股。</div>
+    </section>
+    <div class="resbar">
+      <div class="rescount"><b id="hitCount">—</b><span>只命中</span><small id="hitSub"></small></div>
+      <div class="restools">
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="搜索名称 / 代码 / 行业" value="${esc(p.q || '')}" aria-label="搜索结果"></div>
+        <select id="sortSel" class="select" aria-label="排序方式">
+          <option value="score">综合分 ↓</option>
+          <option value="rps250">RPS250 ↓</option>
+          <option value="dist_high">距新高 ↓</option>
+          <option value="pct_chg">当日涨幅 ↓</option>
+        </select>
+      </div>
+    </div>
+    <div class="card listcard" id="screenRes"><div class="loading"><span class="spinner"></span><p>正在筛选…</p></div></div>`;
+}
+
+function bindScreenControls() {
+  $$('#main [data-rps]').forEach(b => b.onclick = () => { state.params.rps = +b.dataset.rps; syncScreenUI(); loadScreenResults(goSeq); });
+  $$('#main [data-near]').forEach(b => b.onclick = () => { state.params.near = +b.dataset.near; syncScreenUI(); loadScreenResults(goSeq); });
+  $$('#main [data-tog]').forEach(b => b.onclick = () => { const k = b.dataset.tog; state.params[k] = state.params[k] ? 0 : 1; syncScreenUI(); loadScreenResults(goSeq); });
+  const q = $('#q');
+  if (q) q.oninput = () => { state.params.q = q.value; renderScreenRows(); };
+  const s = $('#sortSel');
+  if (s) s.onchange = () => { state.params.sort = s.value; loadScreenResults(goSeq); };
+  const bc = $('#blockClear');
+  if (bc) bc.onclick = () => { state.params.block = ''; syncScreenUI(); loadScreenResults(goSeq); };
+  syncScreenUI();
+}
+
+function syncScreenUI() {
+  const p = state.params;
+  $$('#main [data-rps]').forEach(b => b.classList.toggle('on', +b.dataset.rps === +p.rps));
+  $$('#main [data-near]').forEach(b => b.classList.toggle('on', +b.dataset.near === +p.near));
+  $$('#main [data-tog]').forEach(b => b.classList.toggle('on', !!p[b.dataset.tog]));
+  const br = $('#blockRow'); if (br) br.hidden = !p.block;
+  const bn = $('#blockName'); if (bn) bn.textContent = p.block || '';
+  const sel = $('#sortSel'); if (sel) sel.value = p.sort || 'score';
+  const q = $('#q'); if (q && q.value !== (p.q || '')) q.value = p.q || '';
+}
+
+async function loadScreenResults(seq, throwOnError) {
+  const my = ++screenReqId;
+  const p = state.params;
+  const qs = new URLSearchParams({ rps: p.rps, near: p.near, ma: p.ma ? 1 : 0, inst: p.inst ? 1 : 0, sort: p.sort || 'score', limit: 300 });
+  if (p.block) qs.set('block', p.block);
+  const box = $('#screenRes');
+  if (box) box.classList.add('stale');
+  try {
+    const d = await api('/api/screen?' + qs.toString());
+    if (my !== screenReqId || seq !== goSeq || state.view !== 'screen') return false;
+    state.screenRows = d.rows || [];
+    state.screenCount = d.count || 0;
+    state.screenShown = d.shown != null ? d.shown : state.screenRows.length;
+    state.screenScanned = d.scanned != null ? d.scanned : null;
+    if (box) box.classList.remove('stale');
+    renderScreenRows();
+    return true;
+  } catch (e) {
+    if (my !== screenReqId) return false;
+    if (box) {
+      box.classList.remove('stale');
+      box.innerHTML = `<div class="empty"><b>筛选没跑出来</b><p>${esc(e.message || e)}</p><button type="button" class="btn primary" id="scrRetry">重试</button></div>`;
+      const rb = $('#scrRetry'); if (rb) rb.onclick = () => loadScreenResults(goSeq);
+    }
+    if (throwOnError) throw e;
+    return false;
+  }
+}
+
+function renderScreenRows() {
+  const box = $('#screenRes'); if (!box) return;
+  const q = (state.params.q || '').trim().toLowerCase();
+  const all = state.screenRows || [];
+  const rows = q ? all.filter(r => [r.name, r.code, r.industry].some(x => (x || '').toLowerCase().includes(q))) : all;
+  const hc = $('#hitCount'), hs = $('#hitSub');
+  if (hc) hc.textContent = q ? String(rows.length) : fi(state.screenCount);
+  if (hs) {
+    if (q) hs.textContent = `「${q}」在 ${fi(state.screenCount)} 只命中里筛出`;
+    else if (state.screenCount > state.screenShown) hs.textContent = `显示前 ${state.screenShown} 只，可加条件缩小范围`;
+    else if (state.params.block) hs.textContent = `板块「${state.params.block}」内 ${fi(state.screenScanned ?? 0)} 只中筛出`;
+    else hs.textContent = `按${SORT_LABEL[state.params.sort] || '综合分'}降序`;
+  }
+  if (!all.length) {
+    box.innerHTML = `<div class="empty"><div class="eic">∅</div><b>这个组合暂时没有命中的股票</b><p>试试放宽 RPS 或距新高；或者去掉「多头排列 / 机构认可」再试。</p></div>`;
+    return;
+  }
+  if (!rows.length) {
+    box.innerHTML = `<div class="empty"><b>没有匹配「${esc(q)}」的个股</b><p>换个名称、代码或行业关键词试试。</p></div>`;
+    return;
+  }
+  box.innerHTML = rows.map((r, i) => screenRow(r, i)).join('');
+}
+
+async function renderScreen(seq) {
+  $('#main').innerHTML = screenShellHtml();
+  bindScreenControls();
+  await loadScreenResults(seq, true);
+  if (seq !== goSeq) return;
+}
+
+/* ===================== 板块 RPS ===================== */
+async function renderSectors(seq) {
+  const d = await api('/api/sectors?n=600');
+  if (seq !== goSeq) return;
+  state.sectorsAll = d.rows || [];
+  state.sectorFilter = state.sectorFilter || 'all';
+  const rows = state.sectorsAll;
+  const mainN = rows.filter(s => s.rps5 >= 90 && s.rps20 >= 90).length;
+  const shortN = rows.filter(s => s.rps5 >= 90 && s.rps20 < 90).length;
+  $('#main').innerHTML = `
+    <div class="pagehead">
+      <div class="eyebrow">SECTOR MOMENTUM</div>
+      <h1>板块 RPS</h1>
+      <p class="lede">${rows.length} 个板块按 5 日 RPS 排名。趋势主线 = RPS5 与 RPS20 同时 ≥ 90；短线异动 = RPS5 ≥ 90 但 RPS20 &lt; 90。</p>
+    </div>
+    <div class="wsum">
+      <div class="ws"><span>板块总数</span><b>${fi(rows.length)}</b><small class="wsm">本地快照全量</small></div>
+      <div class="ws"><span>趋势主线</span><b class="gold">${fi(mainN)}</b><small class="wsm">RPS5 与 RPS20 均 ≥ 90</small></div>
+      <div class="ws"><span>短线异动</span><b style="color:var(--accent)">${fi(shortN)}</b><small class="wsm">RPS5 ≥ 90 且 RPS20 &lt; 90</small></div>
+      <div class="ws"><span>最强 RPS5</span><b>${rows.length ? f0(rows[0].rps5) : '—'}</b><small class="wsm">${rows.length ? esc(rows[0].name) : ''}</small></div>
+    </div>
+    <div class="resbar" style="margin-top:4px">
+      <div class="seg" id="secFilter">
+        <button type="button" data-sf="all">全部</button>
+        <button type="button" data-sf="main">趋势主线</button>
+        <button type="button" data-sf="short">短线异动</button>
+      </div>
+      <div class="restools"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sectorQ" type="search" autocomplete="off" placeholder="搜索板块名称" value="${esc(state.sectorQ || '')}" aria-label="搜索板块"></div></div>
+    </div>
+    <div class="card listcard" id="sectorList"></div>
+    <div class="hintline">点任意板块 → 自动带上该板块成分股去「漏斗选股」筛（默认四层：RPS250≥90 / 距高≤10% / 多头 / 机构认可）。</div>`;
+  const sel = $('#secFilter');
+  if (sel) $$('button', sel).forEach(b => {
+    b.classList.toggle('on', b.dataset.sf === state.sectorFilter);
+    b.onclick = () => { state.sectorFilter = b.dataset.sf; $$('button', sel).forEach(x => x.classList.toggle('on', x.dataset.sf === state.sectorFilter)); renderSectorRows(); };
+  });
+  const qi = $('#sectorQ'); if (qi) qi.oninput = () => { state.sectorQ = qi.value; renderSectorRows(); };
+  renderSectorRows();
+}
+
+function renderSectorRows() {
+  const box = $('#sectorList'); if (!box) return;
+  let rows = state.sectorsAll || [];
+  const f = state.sectorFilter || 'all';
+  if (f === 'main') rows = rows.filter(s => s.rps5 >= 90 && s.rps20 >= 90);
+  else if (f === 'short') rows = rows.filter(s => s.rps5 >= 90 && s.rps20 < 90);
+  const q = (state.sectorQ || '').trim().toLowerCase();
+  if (q) rows = rows.filter(s => (s.name || '').toLowerCase().includes(q));
+  if (!rows.length) { box.innerHTML = '<div class="empty"><b>没有符合条件的板块</b><p>换个筛选条件或关键词试试。</p></div>'; return; }
+  const shown = rows.slice(0, 150);
+  box.innerHTML = shown.map((s, i) => sectorBtn(s, i, true)).join('') + (rows.length > shown.length ? `<div class="moreline">共 ${rows.length} 个，已显示前 ${shown.length} 个；用搜索缩小范围。</div>` : '');
+}
+
+/* ===================== 自选 ===================== */
+function watchRow(r, i) {
+  const has = r.close != null;
+  return `<button type="button" class="srow" data-stock="${esc(r.code)}">
+    <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+    <span class="rmain">
+      <span class="rtop"><b>${esc(r.name)}${r.pass ? '<i class="star">✦</i>' : ''}</b><small>${esc(r.code)}${has && r.industry ? ' · ' + esc(r.industry) : ''}</small></span>
+      <span class="rbot"><span>RPS250 <b>${f1(r.rps250)}</b></span><span>距高 <b>${r.dist_high == null ? '—' : f2(r.dist_high) + '%'}</b></span><span>综合 <b>${f1(r.score)}</b></span><span>成长 <b>${r.fund_score == null ? '—' : r.fund_score}</b></span></span>
+    </span>
+    <span class="rside"><b class="${has ? cls(r.pct_chg) : 'flat'}">${has ? pc(r.pct_chg) : '—'}</b><small>${has ? f2(r.close) : '缺快照'}</small></span>
+  </button>`;
+}
+
+function renderWatchRows() {
+  const box = $('#watchList'); if (!box) return;
+  let rows = (state.watchRows || []).slice();
+  const s = state.watchSort || 'default';
+  if (s === 'pct') rows.sort((a, b) => (b.pct_chg ?? -999) - (a.pct_chg ?? -999));
+  else if (s === 'rps') rows.sort((a, b) => (b.rps250 ?? -999) - (a.rps250 ?? -999));
+  else if (s === 'score') rows.sort((a, b) => (b.score ?? -999) - (a.score ?? -999));
+  const q = (state.watchQ || '').trim().toLowerCase();
+  if (q) rows = rows.filter(r => [r.name, r.code, r.industry].some(x => (x || '').toLowerCase().includes(q)));
+  if (!rows.length) {
+    box.innerHTML = state.watchRows.length
+      ? `<div class="empty"><b>没有匹配「${esc(q)}」的自选股</b><p>换个关键词试试。</p></div>`
+      : '<div class="empty"><b>自选列表是空的</b><p>在 rps-desktop 里把想盯的股票加进自选，这里会自动出现。</p></div>';
+    return;
+  }
+  box.innerHTML = rows.map((r, i) => watchRow(r, i)).join('');
+}
+
+async function renderWatch(seq) {
+  const d = await api('/api/watchlist');
+  if (seq !== goSeq) return;
+  state.watchRows = d.rows || [];
+  state.watchQ = '';
+  const rows = state.watchRows;
+  const valid = rows.filter(r => r.close != null);
+  const up = valid.filter(r => r.pct_chg > 0).length;
+  const down = valid.filter(r => r.pct_chg < 0).length;
+  const passN = valid.filter(r => r.pass).length;
+  const avgRps = valid.length ? valid.reduce((a, r) => a + (+r.rps250 || 0), 0) / valid.length : null;
+  $('#main').innerHTML = `
+    <div class="pagehead">
+      <div class="eyebrow">MY WATCHLIST</div>
+      <h1>自选</h1>
+      <p class="lede">你放进 rps-desktop 自选里的股票，按最新快照体检。点任意一只看四层与六维 RPS。</p>
+    </div>
+    <div class="wsum">
+      <div class="ws"><span>自选股</span><b>${rows.length}</b><small class="wsm">涨 ${up} · 跌 ${down} · 平 ${Math.max(0, valid.length - up - down)}</small></div>
+      <div class="ws"><span>四层全过</span><b class="gold">${passN}</b><small class="wsm">占有效快照 ${valid.length ? Math.round(passN / valid.length * 100) : 0}%</small></div>
+      <div class="ws"><span>平均 RPS250</span><b>${avgRps == null ? '—' : f1(avgRps)}</b><small class="wsm">自选整体强度</small></div>
+      <div class="ws"><span>有效行情</span><b>${valid.length}<small style="font-size:12px;color:var(--dim2);font-family:var(--sans);font-weight:400"> / ${rows.length}</small></b><small class="wsm">缺快照的显示 —</small></div>
+    </div>
+    <div class="resbar" style="margin-top:4px">
+      <div class="seg" id="wSort">
+        <button type="button" data-ws="default">自选顺序</button>
+        <button type="button" data-ws="pct">涨幅</button>
+        <button type="button" data-ws="rps">RPS250</button>
+        <button type="button" data-ws="score">综合分</button>
+      </div>
+      <div class="restools"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="watchQ" type="search" autocomplete="off" placeholder="搜索名称 / 代码 / 行业" aria-label="搜索自选"></div></div>
+    </div>
+    <div class="card listcard" id="watchList"></div>`;
+  const ws = $('#wSort');
+  if (ws) $$('button', ws).forEach(b => {
+    b.classList.toggle('on', b.dataset.ws === state.watchSort);
+    b.onclick = () => { state.watchSort = b.dataset.ws; $$('button', ws).forEach(x => x.classList.toggle('on', x.dataset.ws === state.watchSort)); renderWatchRows(); };
+  });
+  const wq = $('#watchQ'); if (wq) wq.oninput = () => { state.watchQ = wq.value; renderWatchRows(); };
+  renderWatchRows();
+}
+
+/* ===================== 个股抽屉 ===================== */
+function radarSvg(r) {
+  const vals = [['RPS5', r.rps5], ['RPS10', r.rps10], ['RPS20', r.rps20], ['RPS50', r.rps50], ['RPS120', r.rps120], ['RPS250', r.rps250]];
+  const cx = 120, cy = 116, R = 68, n = 6;
+  const at = (i, rad) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]; };
+  let g = '';
+  [25, 50, 75, 100].forEach(gr => {
+    const pts = Array.from({ length: n }, (_, i) => at(i, R * gr / 100).map(v => v.toFixed(1)).join(',')).join(' ');
+    g += `<polygon points="${pts}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  });
+  for (let i = 0; i < n; i++) { const p = at(i, R); g += `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`; }
+  const vv = vals.map(([, v]) => clamp(+v || 0, 0, 100));
+  const pts = vv.map((v, i) => at(i, R * v / 100).map(x => x.toFixed(1)).join(',')).join(' ');
+  let labels = '';
+  vals.forEach(([k, v], i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const lr = R + 22;
+    const x = cx + Math.cos(a) * lr, y = cy + Math.sin(a) * lr;
+    const anchor = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+    const dy = Math.sin(a) < -0.5 ? -6 : (Math.sin(a) > 0.5 ? 8 : 3);
+    labels += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" fill="var(--dim2)" font-size="9.5" font-family="var(--num)">${k}</text>`;
+    labels += `<text x="${x.toFixed(1)}" y="${(y + dy + 11).toFixed(1)}" text-anchor="${anchor}" fill="var(--txt)" font-size="12" font-weight="600" font-family="var(--num)">${f1(v)}</text>`;
+  });
+  const dots = vals.map(([, v], i) => { const p = at(i, R * clamp(+v || 0, 0, 100) / 100); return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="var(--accent)"/>`; }).join('');
+  return `<svg viewBox="0 0 240 232" class="radar" role="img" aria-label="六维 RPS 雷达图">${g}<polygon points="${pts}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+}
+
+function renderStock(r) {
+  const m = state.meta || {};
+  const has = r.close != null;
+  const c = cls(r.pct_chg);
+  const passed = [r.l1, r.l2, r.l3, r.l4].filter(Boolean).length;
+  $('#shTitle').innerHTML = `<span class="shName">${esc(r.name || r.code)}</span><span class="shSub">${esc(r.code)}${r.industry ? ' · ' + esc(r.industry) : ''}</span>`;
+  document.title = (r.name || r.code) + ' · MR.牛 驾驶舱';
+
+  const checks = [
+    { k: 'L1', t: '长期强度', rule: 'RPS250 ≥ 90', v: `RPS250 ${f2(r.rps250)}`, ok: r.l1 },
+    { k: 'L2', t: '接近新高', rule: '距 250 日高 ≤ 10%', v: `${f2(r.dist_high)}%`, ok: r.l2 },
+    { k: 'L3', t: '多头排列', rule: '收盘 > MA50 > MA150', v: r.above50 == null ? '—' : `高于 MA50 ${f2(r.above50)}%`, ok: r.l3 },
+    { k: 'L4', t: '机构认可', rule: '北向持股 > 0 或 成长评分 ≥ 3', v: `北向 ${r.free_ratio == null ? '—' : f2(r.free_ratio) + '%'} · 成长 ${r.fund_score == null ? '—' : r.fund_score}/5`, ok: r.l4 },
+  ];
+  const checksHtml = checks.map(x => `<div class="chk ${x.ok ? 'ok' : 'no'}">
+    <span class="chk-ic">${x.ok ? '✓' : '·'}</span>
+    <span class="chk-t"><b><i>${x.k}</i>${x.t}</b><small>${x.rule}</small></span>
+    <span class="chk-v">${x.v}</span>
+  </div>`).join('');
+
+  let posPct = null;
+  if (has && isNum(r.close_min250) && isNum(r.close_max250) && r.close_max250 > r.close_min250) {
+    posPct = clamp((r.close - r.close_min250) / (r.close_max250 - r.close_min250) * 100, 0, 100);
+  }
+  const posHtml = posPct == null ? '<div class="subnote">区间数据不足</div>' : `
+    <div class="pos-top"><span>250 日低 <b>${f2(r.close_min250)}</b></span><span>250 日高 <b>${f2(r.close_max250)}</b></span></div>
+    <div class="postrack"><i style="left:${posPct.toFixed(1)}%"></i></div>
+    <div class="posfoot"><span>0%</span><span>当前 ${posPct.toFixed(0)}%</span><span>100%</span></div>`;
+
+  const cells = [
+    ['距 250 日高', r.dist_high == null ? '—' : f2(r.dist_high) + '%', cls(r.dist_high)],
+    ['距 50 日线', r.above50 == null ? '—' : pc(r.above50), cls(r.above50)],
+    ['量能 / 10日最大', f2(r.vol_ratio), ''],
+    ['换手率', r.turnover_rate == null ? '—' : f2(r.turnover_rate) + '%', ''],
+    ['成交额', money(r.amount), ''],
+    ['总市值', mcap(r.t_market_cap), ''],
+    ['PE', f2(r.per), ''],
+    ['PB', f2(r.pb), ''],
+    ['北向持股', r.free_ratio == null ? '—' : f2(r.free_ratio) + '%', ''],
+  ];
+  const cellsHtml = cells.map(([k, v, cc]) => `<div class="mcell"><span>${k}</span><b class="${cc}">${v}</b></div>`).join('');
+
+  const qd = parseArr(r.quarter_dates), qp = parseArr(r.q_profit_rate), qi = parseArr(r.q_income_rate);
+  const qn = Math.max(qd.length, qp.length, qi.length);
+  let growthHtml = '';
+  if (qn) {
+    growthHtml = '<div class="growth">' + Array.from({ length: Math.min(qn, 3) }, (_, i) => {
+      const pv = qp[i], iv = qi[i];
+      return `<div class="gq"><div class="gqd">${qLabel(qd[i])}</div>
+        <div class="gr"><span>净利同比</span><b class="${isNum(pv) ? cls(pv) : 'flat'}">${isNum(pv) ? pc(pv) : '—'}</b></div>
+        <div class="gr"><span>营收同比</span><b class="${isNum(iv) ? cls(iv) : 'flat'}">${isNum(iv) ? pc(iv) : '—'}</b></div>
+      </div>`;
+    }).join('') + '</div>';
+  } else {
+    growthHtml = '<div class="empty" style="padding:14px">暂无财务成长数据（月度更新，可能滞后）。</div>';
+  }
+  const gs = isNum(r.fund_score) ? +r.fund_score : 0;
+  const gdots = '<span class="gdots">' + [1, 2, 3, 4, 5].map(i => `<i class="${i <= gs ? 'on' : ''}"></i>`).join('') + '</span>';
+
+  const concepts = r.concepts || [];
+  const conceptsHtml = concepts.length
+    ? concepts.slice(0, 18).map(x => `<span class="tag">${esc(x)}</span>`).join('') + (concepts.length > 18 ? `<span class="tag">+${concepts.length - 18}</span>` : '')
+    : '<span class="subnote">暂无概念标签</span>';
+  const blocks = r.blocks || [];
+  const blocksHtml = blocks.length
+    ? blocks.map(b => `<button type="button" class="tag block" data-block="${esc(b)}">${esc(b)}</button>`).join('')
+    : '<span class="subnote">暂无板块标签</span>';
+  const peers = r.peers || [];
+  const peersHtml = peers.length ? peers.map((p, i) => `<button type="button" class="srow" data-stock="${esc(p.code)}">
+      <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+      <span class="rmain"><span class="rtop"><b>${esc(p.name)}</b><small>${esc(p.code)}</small></span>
+        <span class="rbot"><span>RPS250 <b>${f2(p.rps250)}</b></span></span></span>
+      <span class="rside"><b class="${cls(p.pct)}">${pc(p.pct)}</b></span>
+    </button>`).join('') : '<div class="empty" style="padding:14px">同行业暂无其他股票</div>';
+
+  $('#shBody').innerHTML = `
+    <div class="pricebox">
+      <div class="pricebig"><b class="${c}">${has ? f2(r.close) : '—'}</b><span class="${c}">${has ? pc(r.pct_chg) : '—'}</span></div>
+      <div class="sbadges">${r.pass ? '<span class="badge gold">四层全过</span>' : `<span class="badge">${passed}/4 层通过</span>`}<span class="badge">综合 ${f1(r.score)}</span><span class="badge">${fmtTradeDate(m.trade_date)} 收盘</span></div>
+    </div>
+    <div class="subnote">${esc(r.industry || '未分类')} · ${esc(r.code)}</div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>四层体检</h4><span class="ssec-r">${passed}/4 通过</span></div>
+      ${checksHtml}
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>六维 RPS</h4><span class="ssec-r">0–100 · 越高越强</span></div>
+      <div class="radar-wrap">${radarSvg(r)}</div>
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>250 日区间位置</h4><span class="ssec-r">${posPct == null ? '—' : posPct.toFixed(0) + '%'}</span></div>
+      ${posHtml}
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>关键数据</h4><span class="ssec-r">截至 ${fmtTradeDate(m.trade_date)}</span></div>
+      <div class="mgrid">${cellsHtml}</div>
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>成长体检</h4><span class="ssec-r">成长评分 ${r.fund_score == null ? '—' : r.fund_score} / 5</span></div>
+      <div class="gscoreline">${gdots}<span>单季同比 · 最近 3 季 · 月度更新</span></div>
+      ${growthHtml}
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>概念</h4><span class="ssec-r">${concepts.length} 个</span></div>
+      <div class="tags">${conceptsHtml}</div>
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>所属板块</h4><span class="ssec-r">点一下 → 筛该板块</span></div>
+      <div class="tags">${blocksHtml}</div>
+    </div>
+
+    <div class="ssec">
+      <div class="ssec-h"><h4>同行业最强</h4><span class="ssec-r">按 RPS250 排序</span></div>
+      <div>${peersHtml}</div>
+    </div>
+
+    <div class="footnote">数据：本地 RPS 库快照 ${fmtTradeDate(m.trade_date)}；基础资料与财务 ${(m.stock_meta_at || '—').slice(0, 10)}；北向 ${(m.northbound_at || '—').slice(0, 10)}。仅供筛选与定位，不构成投资建议。</div>`;
+}
+
+async function showStock(code) {
+  if (!state.meta) { try { state.meta = await api('/api/meta'); } catch (e) {} }
+  const sh = $('#sheet');
+  state.currentStock = code;
+  state.infoOpen = false;
+  sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lock');
+  $('#shTitle').innerHTML = '<span class="shName">载入中…</span>';
+  $('#shBody').innerHTML = loaderHtml('正在读取个股数据…');
+  try {
+    const r = await api('/api/stock?code=' + encodeURIComponent(code));
+    if (state.currentStock !== code) return;
+    renderStock(r);
+  } catch (e) {
+    if (state.currentStock !== code) return;
+    $('#shBody').innerHTML = `<div class="empty"><b>个股数据没取到</b><p>${esc(e.message || e)}</p><button type="button" class="btn primary" id="stkRetry">重试</button></div>`;
+    const rb = $('#stkRetry'); if (rb) rb.onclick = () => showStock(code);
+  }
+}
+
+/* ===================== 启动 ===================== */
+$('#btnRefresh').addEventListener('click', () => refreshNow(true));
+$('#btnInfo').addEventListener('click', openInfo);
+$('#btnTheme').addEventListener('click', () => setTheme(curTheme() === 'dark' ? 'light' : 'dark'));
+$('#shClose').addEventListener('click', () => closeSheet());
+$('#sheet').addEventListener('click', e => { if (e.target === e.currentTarget) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (!state.view || refreshing) return;
+  if ($('#sheet').classList.contains('open')) return;
+  if (Date.now() - hiddenAt > 300000) refreshNow(false);
+});
+
+(function init() {
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  setTheme(saved === 'light' ? 'light' : 'dark');
+  if (STATIC) {
+    $$('[data-nav="watch"]').forEach(el => el.remove());
+    document.body.classList.add('is-static');
+    const ft = $('.foot');
+    if (ft) ft.textContent = 'MR.牛 · 驾驶舱 — 每日收盘公开快照（不含自选）· 仅供筛选与定位，不构成投资建议';
+  }
+  if (!location.hash) history.replaceState(null, '', '#/overview');
+  route();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

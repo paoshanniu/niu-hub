@@ -1,0 +1,18 @@
+{
+  "name": "MR.牛 · 驾驶舱",
+  "short_name": "牛驾驶舱",
+  "description": "MR.牛个人股票驾驶舱：市场温度、陶博士四层漏斗、板块 RPS、自选与个股体检（局域网自建，本地只读快照）。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
