@@ -1,228 +1,309 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1117">
+<title>MR.牛 · 工作台</title>
+<meta name="description" content="MR.牛 的统一入口：驾驶舱、报告、项目、健康档案、本地服务与常用口令。">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>牛老师工作台 · 一处入口</title>
-<meta name="description" content="MR.牛 的统一入口：报告、项目、健康档案、本地服务与常用口令。">
-<meta property="og:title" content="牛老师工作台 · 一处入口">
-<meta property="og:description" content="MR.牛 的统一入口：报告、项目、健康档案、本地服务与常用口令。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2358a6ff' stroke-width='2.5'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%2358a6ff' font-family='sans-serif'%3E%E7%89%9B%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="牛工作台">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script>
+  (function(){try{var t=localStorage.getItem('mrn_hub_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
 :root{
-  --bg:#0d1117; --bg2:#010409; --card:#161b22; --card2:#1c2129;
-  --line:#30363d; --line2:#21262d;
-  --tx:#e6edf3; --tx2:#9aa4ae; --tx3:#6e7681;
-  --blue:#58a6ff; --green:#3fb950; --amber:#d29922; --red:#f85149; --purple:#bc8cff;
-  --r:14px;
+  --bg:#070b14; --bg2:#0b1120; --panel:#0e1626; --panel2:#131d31; --line:#1c2a42; --line2:#142037;
+  --tx:#e8eef7; --tx2:#9aa8bd; --tx3:#66748a; --blue:#4da3ff; --gold:#f6c66c; --green:#32c98a;
+  --red:#ff6b6b; --amber:#f1b34a; --purple:#b18cff; --flat:#8f9bb0;
+  --r:18px; --r-s:12px;
   --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;
+  --num:"Bahnschrift","DIN Alternate","Segoe UI",-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,monospace;
+  --hero1:#ffffff; --hero2:#9ecbff; --hero3:#7ee0a1;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  --bar:rgba(7,11,20,.78);
+}
+html[data-theme="light"]{
+  --bg:#f3f0e8; --bg2:#ebe7dc; --panel:#fffdf8; --panel2:#f7f3ea; --line:#dcd5c5; --line2:#e8e2d6;
+  --tx:#1c2738; --tx2:#556177; --tx3:#8691a3; --blue:#1a66d6; --gold:#a06b12; --green:#0f8a5f;
+  --red:#d23f3f; --amber:#a8730e; --purple:#6d4fd0; --flat:#6f7c90;
+  --hero1:#13213a; --hero2:#1a5fc4; --hero3:#0f8a5f;
+  --shadow:0 18px 36px -24px rgba(60,50,20,.35);
+  --bar:rgba(243,240,232,.85);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);
-  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(1100px 480px at 12% -8%,rgba(88,166,255,.09),transparent 62%),
-                   radial-gradient(900px 420px at 92% 0%,rgba(188,140,255,.055),transparent 60%);
-  background-repeat:no-repeat;
-}
-.wrap{max-width:1160px;margin:0 auto;padding:0 18px 72px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1100px 460px at 10% -10%,rgba(77,163,255,.11),transparent 62%),
+             radial-gradient(900px 420px at 95% 0%,rgba(246,198,108,.07),transparent 60%)}
+html[data-theme="light"] body::before{background:radial-gradient(1100px 460px at 10% -10%,rgba(26,102,214,.09),transparent 62%),radial-gradient(900px 420px at 95% 0%,rgba(160,107,18,.07),transparent 60%)}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px;position:relative;z-index:1}
 
-/* ---------- 头部 ---------- */
-header{padding:38px 0 22px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--tx3);font-size:12px;letter-spacing:.22em;font-family:var(--mono)}
-.brand .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(88,166,255,.14)}
-h1{
-  margin:14px 0 10px;font-size:34px;line-height:1.18;font-weight:700;letter-spacing:-.5px;
-  background:linear-gradient(100deg,#fff 10%,#9ecbff 58%,#7ee0a1 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.sub{color:var(--tx2);font-size:14.5px;margin:0;max-width:640px}
-.nowbar{
-  margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-  padding:13px 16px;border:1px solid var(--line);border-radius:var(--r);
-  background:linear-gradient(180deg,rgba(22,27,34,.92),rgba(13,17,23,.92));
-}
-.nowbar .big{font-family:var(--mono);font-size:20px;letter-spacing:.5px;color:var(--tx)}
-.nowbar .date{color:var(--tx2);font-size:13px}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
-  border:1px solid var(--line);font-size:12px;color:var(--tx2);background:#0d1117;
-}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--tx3);display:inline-block}
-.pill.open i{background:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.16)}
-.pill.closed i{background:var(--red);box-shadow:0 0 0 3px rgba(248,81,73,.14)}
-.pill.wait i{background:var(--amber);box-shadow:0 0 0 3px rgba(210,153,34,.16)}
-
-/* ---------- 提醒条 ---------- */
-.alert{
-  margin-top:14px;display:flex;gap:12px;align-items:flex-start;
-  padding:14px 16px;border-radius:var(--r);
-  border:1px solid rgba(210,153,34,.36);
-  background:linear-gradient(180deg,rgba(210,153,34,.10),rgba(210,153,34,.03));
-}
-.alert .ic{flex:0 0 auto;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(210,153,34,.15)}
-.alert b{color:#f0d48a;font-weight:600}
-.alert p{margin:2px 0 0;color:var(--tx2);font-size:13.5px}
-.alert.hide{display:none}
-
-/* ---------- 工具条 ---------- */
-.toolbar{
-  position:sticky;top:0;z-index:20;margin:22px -18px 0;padding:12px 18px;
-  background:rgba(13,17,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line2);
-}
-.tb-in{max-width:1160px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.search{position:relative;flex:1 1 260px;min-width:200px}
-.search input{
-  width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);
-  background:#0d1117;color:var(--tx);font-size:14px;font-family:var(--font);outline:none;transition:.18s;
-}
-.search input:focus{border-color:rgba(88,166,255,.62);box-shadow:0 0 0 3px rgba(88,166,255,.13)}
+/* ── sticky masthead ─────────────────────────────── */
+.masthead{position:sticky;top:0;z-index:40;background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line2)}
+.mast-in{max-width:1180px;margin:0 auto;padding:0 18px}
+.bar{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand img{width:32px;height:32px;border-radius:9px;display:block}
+.brand b{font-size:15.5px;letter-spacing:.02em;font-weight:650;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:var(--tx3);line-height:1.1;margin-top:1px}
+.tnav{display:flex;gap:2px;margin-left:8px;flex:1 1 auto;min-width:0}
+.tnav a{text-decoration:none;color:var(--tx2);font-size:13px;padding:7px 11px;border-radius:9px;white-space:nowrap;transition:.15s}
+.tnav a:hover{color:var(--tx);background:var(--panel2)}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--tx2);font-size:12.5px;cursor:pointer;transition:.15s;white-space:nowrap}
+.tool:hover{color:var(--tx);border-color:var(--blue)}
+.tool svg{width:16px;height:16px;flex:0 0 auto}
+.tool.install{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--gold)}
+.tool.install:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--panel))}
+.tool.install.hidden{display:none}
+.subbar{display:flex;align-items:center;gap:10px;padding:0 0 10px}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--tx3);pointer-events:none}
+.search input{width:100%;height:36px;padding:0 30px 0 33px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font-size:13.5px;font-family:inherit;outline:none;transition:.15s}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
 .search input::placeholder{color:var(--tx3)}
-.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);stroke:var(--tx3)}
-.navchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.navchips::-webkit-scrollbar{display:none}
-.navchips a{
-  white-space:nowrap;text-decoration:none;color:var(--tx2);font-size:12.5px;
-  padding:6px 11px;border:1px solid var(--line2);border-radius:999px;background:#0d1117;transition:.16s;
-}
-.navchips a:hover{color:var(--blue);border-color:rgba(88,166,255,.5)}
+.search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;padding:1px 6px;border:1px solid var(--line);border-radius:5px;color:var(--tx3)}
+.search input:focus + kbd{display:none}
+.qclear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:none;background:transparent;color:var(--tx3);cursor:pointer;font-size:15px;line-height:1;display:none}
+.qclear.show{display:block}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding-bottom:1px}
+.filters::-webkit-scrollbar{display:none}
+.fchip{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--tx2);font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+.fchip:hover{color:var(--tx);border-color:var(--blue)}
+.fchip.on{color:var(--tx);border-color:color-mix(in srgb,var(--gold) 60%,var(--line));background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+.fchip i{font-style:normal;font-family:var(--num);color:var(--gold)}
 
-/* ---------- 分区 ---------- */
-section{margin-top:40px;scroll-margin-top:78px}
+/* ── hero ─────────────────────────────────────────── */
+.hero{padding:40px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eyebrow .sep{color:var(--tx3)}
+h1{margin:12px 0 8px;font-size:40px;line-height:1.16;font-weight:700;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--hero1) 12%,var(--hero2) 60%,var(--hero3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;color:var(--tx2);font-size:14.5px;max-width:640px}
+.herometa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--tx2);background:var(--panel);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--tx3);display:inline-block;flex:0 0 auto}
+.pill.open i{background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}
+.pill.closed i{background:var(--red)}
+.pill.wait i{background:var(--amber)}
+.clockpill{font-family:var(--num);font-size:15px;color:var(--tx);letter-spacing:.04em;padding:3px 12px}
+.clockpill small{font-family:var(--mono);font-size:10px;color:var(--tx3);letter-spacing:.08em;margin-left:5px}
+
+/* ── snapshot ─────────────────────────────────────── */
+section{scroll-margin-top:128px}
+#today{padding-top:26px}
+.sec{margin-top:44px}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
-.sec-head .num{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.12em}
-.sec-head h2{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}
-.sec-head .cnt{font-family:var(--mono);font-size:11.5px;color:var(--tx3);margin-left:auto}
+.sec-head .num{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.12em}
+.sec-head h2{margin:0;font-size:21px;font-weight:680;letter-spacing:.01em}
+.sec-head .cnt{font-family:var(--mono);font-size:11.5px;color:var(--tx3);margin-left:auto;white-space:nowrap}
 .sec-desc{margin:2px 0 16px;color:var(--tx3);font-size:13px}
+.sec-desc code{font-family:var(--mono);font-size:12px;color:var(--tx2)}
 
+.snap{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));border-radius:22px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 7%,var(--panel)) 0%,var(--panel) 46%,var(--panel2) 100%);
+  box-shadow:var(--shadow);padding:22px 24px 20px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.snap::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 16%,transparent),transparent 68%);pointer-events:none}
+.snap-main{flex:1 1 300px;min-width:0;position:relative;z-index:1}
+.snap-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--gold)}
+.snap-k span{color:var(--tx3)}
+.snap-temp{display:flex;align-items:baseline;gap:4px;margin:2px 0 2px}
+.snap-temp b{font-family:var(--num);font-size:62px;line-height:1;font-weight:650;letter-spacing:-.03em;color:var(--blue)}
+.snap-temp i{font-style:normal;font-family:var(--num);font-size:24px;color:var(--tx2);vertical-align:top}
+.snap-temp .mood{margin-left:10px;font-size:13px;padding:3px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);white-space:nowrap}
+.snap-line{color:var(--tx2);font-size:13px}
+.snap-line b{font-family:var(--num);font-weight:600}
+.up{color:var(--red)!important}.down{color:var(--green)!important}.flatc{color:var(--flat)!important}
+.snap-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1.15 1 300px;min-width:0;position:relative;z-index:1}
+.snap-cell{padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--panel2) 72%,transparent);min-width:0}
+.snap-cell .sk{font-size:10.5px;color:var(--tx3);letter-spacing:.04em;white-space:nowrap}
+.snap-cell .sv{font-family:var(--num);font-size:21px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;margin-top:2px;line-height:1.3}
+.snap-cell .sv small{font-family:var(--num);font-size:12px;font-weight:500;margin-left:3px}
+.snap-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 100%;border-top:1px dashed var(--line);padding-top:12px;margin-top:2px;position:relative;z-index:1}
+.snap-cta .links{display:flex;flex-wrap:wrap;gap:6px}
+.snap-cta a{text-decoration:none;font-size:12.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);color:var(--tx2);transition:.15s}
+.snap-cta a.primary{background:var(--gold);color:#1a1608;border-color:var(--gold);font-weight:600}
+html[data-theme="light"] .snap-cta a.primary{color:#fff}
+.snap-cta a:hover{border-color:var(--gold);color:var(--tx)}
+.snap-cta a.primary:hover{filter:brightness(1.06);color:#1a1608}
+html[data-theme="light"] .snap-cta a.primary:hover{color:#fff}
+.snap-date{font-family:var(--mono);font-size:10.5px;color:var(--tx3);white-space:nowrap}
+.snap-skel{color:var(--tx3);font-size:13px;padding:16px 0}
+
+/* ── command copy box ─────────────────────────────── */
+.cmdbox{padding:15px 18px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-bottom:14px}
+.cmdbox .t{font-size:12.5px;color:var(--tx2);margin-bottom:10px}
+.cmdbox .t b{color:var(--tx);font-weight:600}
+.cmds{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.8px;color:var(--tx);cursor:pointer;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip:active{transform:scale(.98)}
+.chip::after{content:"复制";font-family:var(--mono);font-size:9.5px;color:var(--tx3)}
+.chip.done{border-color:var(--green)}
+.chip.done::after{content:"已复制";color:var(--green)}
+
+/* ── cards ────────────────────────────────────────── */
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1060px){.grid{grid-template-columns:1fr 1fr 1fr}}
-
-.card{
-  position:relative;display:flex;flex-direction:column;gap:7px;
-  padding:16px 16px 14px;border:1px solid var(--line);border-radius:var(--r);
-  background:linear-gradient(180deg,var(--card),#12171e);
-  text-decoration:none;color:inherit;transition:border-color .18s,transform .18s,box-shadow .18s;
-  overflow:hidden;
-}
-.card::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
-  background:linear-gradient(180deg,var(--blue),transparent 78%);opacity:.55;
-}
-.card.amber::before{background:linear-gradient(180deg,var(--amber),transparent 78%)}
-.card.green::before{background:linear-gradient(180deg,var(--green),transparent 78%)}
-.card.purple::before{background:linear-gradient(180deg,var(--purple),transparent 78%)}
-a.card:hover{border-color:rgba(88,166,255,.55);transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(0,0,0,.9)}
-.card.static::before{opacity:.3}
-.card-top{display:flex;align-items:center;gap:8px}
-.k{font-family:var(--mono);font-size:10.5px;color:var(--tx3);letter-spacing:.14em}
-.tag{
-  margin-left:auto;font-size:10.5px;line-height:1;padding:4px 8px;border-radius:999px;
-  border:1px solid var(--line);color:var(--tx3);letter-spacing:.04em;white-space:nowrap;
-}
-.tag.pub{color:#7ee0a1;border-color:rgba(63,185,80,.42);background:rgba(63,185,80,.08)}
-.tag.lan{color:#e3b341;border-color:rgba(210,153,34,.42);background:rgba(210,153,34,.08)}
-.tag.loc{color:#a9b4bf;border-color:var(--line);background:rgba(110,118,129,.1)}
-.tag.warn{color:#ff938a;border-color:rgba(248,81,73,.42);background:rgba(248,81,73,.08)}
-.card h3{margin:0;font-size:15.5px;font-weight:620;line-height:1.45;letter-spacing:.1px}
-.card p{margin:0;color:var(--tx2);font-size:13px;line-height:1.62;flex:1}
-.meta{
-  font-family:var(--mono);font-size:10.5px;color:var(--tx3);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  padding-top:8px;border-top:1px dashed var(--line2);
-}
-.card .kbd{font-family:var(--mono);font-size:11px;color:var(--amber)}
-
-/* ---------- 口令 ---------- */
-.cmdbox{
-  padding:15px 16px;border:1px solid var(--line);border-radius:var(--r);
-  background:linear-gradient(180deg,var(--card),#12171e);
-}
-.cmdbox .t{font-size:13px;color:var(--tx2);margin-bottom:10px}
-.cmds{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  font-family:var(--font);font-size:12.5px;color:var(--tx);cursor:pointer;
-  padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#0d1117;
-  transition:.16s;display:inline-flex;align-items:center;gap:6px;
-}
-.chip:hover{border-color:rgba(88,166,255,.6);color:var(--blue);background:rgba(88,166,255,.07)}
-.chip:active{transform:scale(.97)}
-.chip::after{content:"复制";font-size:10px;color:var(--tx3);font-family:var(--mono)}
-.chip.done{border-color:rgba(63,185,80,.6);color:#7ee0a1}
-.chip.done::after{content:"已复制";color:var(--green)}
-
-/* ---------- 页脚 ---------- */
-footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line2);color:var(--tx3);font-size:12px;line-height:1.9}
-footer .wm{font-family:var(--mono);letter-spacing:.2em;color:#3d444d}
-footer a{color:var(--tx2)}
-.empty{display:none;padding:26px 0;color:var(--tx3);font-size:13px;text-align:center}
-body.filtering .empty{display:block}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--panel2));overflow:hidden;transition:border-color .18s,transform .18s,box-shadow .18s;display:flex}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--blue),transparent 80%);opacity:.55;z-index:1}
+.card.green::before{background:linear-gradient(180deg,var(--green),transparent 80%)}
+.card.amber::before{background:linear-gradient(180deg,var(--amber),transparent 80%)}
+.card.purple::before{background:linear-gradient(180deg,var(--purple),transparent 80%)}
+.card.gold::before{background:linear-gradient(180deg,var(--gold),transparent 80%)}
+.card.static::before{opacity:.28}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));transform:translateY(-2px);box-shadow:var(--shadow)}
+.card.static:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.cardlink{display:flex;flex-direction:column;gap:7px;padding:16px 17px 14px;text-decoration:none;color:inherit;flex:1;min-width:0}
+.cardlink.static{cursor:default}
+.card-top{display:flex;align-items:center;gap:8px;padding-right:30px;min-height:22px}
+.k{font-family:var(--mono);font-size:10px;color:var(--tx3);letter-spacing:.13em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{margin-left:auto;font-size:10px;line-height:1;padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:var(--tx3);white-space:nowrap;flex:0 0 auto}
+.tag.pub{color:var(--green);border-color:color-mix(in srgb,var(--green) 42%,var(--line));background:color-mix(in srgb,var(--green) 9%,transparent)}
+.tag.lan{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 42%,var(--line));background:color-mix(in srgb,var(--amber) 9%,transparent)}
+.tag.loc{color:var(--tx2);border-color:var(--line);background:color-mix(in srgb,var(--tx3) 10%,transparent)}
+.tag.warn{color:var(--red);border-color:color-mix(in srgb,var(--red) 42%,var(--line));background:color-mix(in srgb,var(--red) 8%,transparent)}
+.card h3{margin:0;font-size:15.5px;font-weight:640;line-height:1.45;letter-spacing:.01em}
+.card p{margin:0;color:var(--tx2);font-size:12.8px;line-height:1.62;flex:1}
+.card p strong{color:var(--tx);font-weight:600}
+.cmeta{font-family:var(--mono);font-size:10.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:8px;border-top:1px dashed var(--line2)}
+.cardlink .go{position:absolute;right:15px;bottom:11px;font-size:13px;color:var(--tx3);transition:.15s}
+.card:hover .go{color:var(--blue);transform:translate(1px,-1px)}
+.fav{position:absolute;right:9px;top:9px;z-index:3;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--tx3);cursor:pointer;transition:.15s;padding:0}
+.fav svg{width:15px;height:15px}
+.fav:hover{color:var(--gold);border-color:var(--line);background:var(--panel)}
+.fav.on{color:var(--gold)}
 .card.hide,section.hide{display:none}
-@media(max-width:480px){
-  h1{font-size:27px}
-  .wrap{padding:0 14px 60px}
-  .toolbar{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
-  .nowbar .big{font-size:18px}
+.empty{display:none;padding:34px 0 10px;color:var(--tx3);font-size:13.5px;text-align:center}
+.empty.show{display:block}
+.empty b{color:var(--tx2);font-weight:600}
+.foot{margin-top:54px;padding-top:20px;border-top:1px solid var(--line2);color:var(--tx3);font-size:12px;line-height:1.9}
+.foot .wm{font-family:var(--mono);letter-spacing:.16em;color:var(--tx3);opacity:.75}
+.foot strong{color:var(--tx2);font-weight:600}
+.foot .row{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--tx);color:var(--bg);font-size:13px;padding:9px 18px;border-radius:999px;z-index:80;transition:.22s;white-space:nowrap;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.tnav{display:none}}
+@media(max-width:760px){
+  .wrap,.mast-in{padding-left:14px;padding-right:14px}
+  .brand small{display:none}
+  .brand b{font-size:14.5px}
+  .bar{height:52px;gap:8px}
+  .tool.install span{display:none}
+  .tool.install{padding:0 9px}
+  .subbar{flex-wrap:wrap;gap:6px;padding-bottom:8px}
+  .search{flex:1 1 100%;max-width:none}
+  .filters{flex:1 1 100%}
+  .hero{padding:26px 0 4px}
+  h1{font-size:30px}
+  .sec{margin-top:34px}
+  .snap{padding:18px 16px 14px;gap:14px;border-radius:20px}
+  .snap-temp b{font-size:52px}
+  .snap-stats{grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 100%}
+  .snap-cell{padding:8px 9px}
+  .snap-cell .sv{font-size:17px}
+  .snap-cta{flex-wrap:wrap}
+  .snap-date{flex:1 1 100%}
+  section{scroll-margin-top:150px}
 }
+@media(max-width:380px){.snap-stats{grid-template-columns:1fr 1fr}.snap-stats .snap-cell:nth-child(3){grid-column:1/-1}}
+
+/* ── install sheet ────────────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.open{display:block}
+.sheet-back{position:absolute;inset:0;background:rgba(2,5,10,.62);backdrop-filter:blur(3px)}
+.sheet-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,520px);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 24px 20px;box-shadow:var(--shadow)}
+.sheet-card .x{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--tx2);font-size:18px;cursor:pointer}
+.sheet-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--gold)}
+.sheet-card h2{margin:6px 0 6px;font-size:21px}
+.sheet-sub{color:var(--tx2);font-size:13px;margin:0 0 12px}
+.sheet-card ol{margin:0;padding-left:20px;color:var(--tx2);font-size:13.5px;line-height:1.85}
+.sheet-card ol li::marker{color:var(--gold);font-family:var(--num)}
+.sheet-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:13px;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1608;font-weight:600}
+html[data-theme="light"] .btn.primary{color:#fff}
+@media(max-width:760px){.sheet-card{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;border-radius:20px 20px 0 0;padding:22px 18px 20px;max-height:86vh}}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body id="top">
 
-<header>
-  <div class="brand"><span class="dot"></span>MR.NIU · WORKBENCH</div>
-  <h1>牛老师工作台</h1>
-  <p class="sub">一处入口，把散的都收回来。报告、项目、健康、常用口令——不用再翻聊天记录找链接。</p>
-
-  <div class="nowbar">
-    <span class="big" id="clock">--:--:--</span>
-    <span class="date" id="dateline">—</span>
-    <span class="pill wait" id="session"><i></i><span>读取中</span></span>
-    <span class="pill" id="refreshpill" style="margin-left:auto">数据截至 2026-12-11</span>
-  </div>
-
-  <div class="alert" id="alert13">
-    <span class="ic"></span>
-    <div>
-      <b>12-15 血脂复查</b>（<span id="daysleft">—</span>）
-      <p>抽血前 48 小时不做强度课、24 小时不做力量；空腹。具体项目与用药问题见本地档案。</p>
+<div class="masthead">
+  <div class="mast-in">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <img src="icon-192.png" alt="" width="32" height="32">
+        <span><b>MR.牛 · 工作台</b><small>MR.NIU · WORKBENCH</small></span>
+      </a>
+      <nav class="tnav" aria-label="分区导航">
+        <a href="#today">今天</a><a href="#pub">公网</a><a href="#lan">家中</a><a href="#proj">研究</a><a href="#health">健康</a><a href="#sys">系统</a>
+      </nav>
+      <div class="tools">
+        <button class="tool install hidden" id="btnInstall" title="安装到桌面" aria-label="安装到桌面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>安装到桌面</span>
+        </button>
+        <button class="tool" id="btnTheme" title="切换深浅主题" aria-label="切换深浅主题">
+          <svg id="icTheme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
-</header>
-
-<div class="toolbar">
-  <div class="tb-in">
-    <div class="search">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input id="q" type="search" placeholder="搜报告、项目、口令…（如：睡眠 / 选股 / 血压）" autocomplete="off">
+    <div class="subbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="搜入口、口令、项目…（睡眠 / 选股 / 血压）" autocomplete="off" aria-label="搜索入口">
+        <kbd>/</kbd>
+        <button class="qclear" id="qClear" aria-label="清空搜索">×</button>
+      </div>
+      <div class="filters" role="group" aria-label="筛选">
+        <button class="fchip on" data-filter="all">全部</button>
+        <button class="fchip" data-filter="fav">★ 收藏 <i id="favCount">0</i></button>
+        <button class="fchip" data-filter="pub">公网</button>
+        <button class="fchip" data-filter="lan">家中</button>
+        <button class="fchip" data-filter="loc">本机</button>
+      </div>
     </div>
-    <nav class="navchips">
-      <a href="#today">01 今天</a>
-      <a href="#pub">02 公网</a>
-      <a href="#lan">03 家中</a>
-      <a href="#proj">04 研究</a>
-      <a href="#health">05 健康</a>
-      <a href="#sys">06 记忆</a>
-    </nav>
   </div>
 </div>
 
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">MR.NIU WORKBENCH <span class="sep">·</span> <span id="heroDate">—</span></div>
+  <h1 id="greet">你好，牛老师。</h1>
+  <p class="sub">一处入口，把散的都收回来。驾驶舱、报告、项目、健康、服务——不用再翻聊天记录。</p>
+  <div class="herometa">
+    <span class="pill clockpill"><span id="clock">--:--:--</span><small id="wd">—</small></span>
+    <span class="pill wait" id="session"><i></i><span>读取中</span></span>
+    <span class="pill" id="dstated">快照读取中…</span>
+  </div>
+</header>
+
 <main>
 
-<!-- ============ 01 今天 ============ -->
-<section id="today">
+<!-- 01 今天 -->
+<section id="today" class="sec">
   <div class="sec-head"><span class="num">01</span><h2>今天做什么</h2><span class="cnt" data-count></span></div>
-  <p class="sec-desc">每天收盘后固定三件事。点口令 → 粘贴到 DSH 对话框，我接手跑。</p>
+  <p class="sec-desc">先看温度，再看漏斗。每日盘面、强势股和常用口令都从这一屏出发。</p>
 
-  <div class="cmdbox" style="margin-bottom:12px">
-    <div class="t">常用口令（点一下复制，粘到 DSH 里）</div>
+  <div class="snap" id="snap"><div class="snap-skel">正在读取今天的驾驶舱快照…</div></div>
+
+  <div class="cmdbox">
+    <div class="t"><b>常用口令</b> · 点一下复制，粘贴到 DSH 对话框，我接手跑</div>
     <div class="cmds">
       <button class="chip" data-copy="每日盘面分析">每日盘面分析</button>
       <button class="chip" data-copy="A股复盘">A股复盘</button>
@@ -233,382 +314,396 @@ body.filtering .empty{display:block}
     </div>
   </div>
 
-  <div class="grid">
-    <div class="card static green" data-kw="盘面 宽度 广度 报告 每日 收盘">
-      <div class="card-top"><span class="k">DAILY · 15:30</span><span class="tag loc">本机</span></div>
-      <h3>每日盘面 / 宽度报告</h3>
-      <p>五维框架：广度 + 20 日价值相对动量 + 距 50 日线极值 + 两融方向。产出单文件 HTML。</p>
-      <div class="meta">口令：<span class="kbd">每日盘面分析</span></div>
-    </div>
-
-    <div class="card static amber" data-kw="强势股 csv 选股结果 桌面 15:30">
-      <div class="card-top"><span class="k">DAILY · 15:30</span><span class="tag loc">本机</span></div>
-      <h3>强势股 CSV</h3>
-      <p>每日 15:30 自动落盘，桌面上「选股结果」文件夹，按日期命名，微信同步推送。</p>
-      <div class="meta">C:\Users\niu28\Desktop\选股结果\</div>
-    </div>
-
-    <div class="card static purple" data-kw="唐史 主任 日报 微博 观点 反向 情绪">
-      <div class="card-top"><span class="k">DAILY · 不定时</span><span class="tag loc">本机</span></div>
-      <h3>唐史主任日报</h3>
-      <p>微博直读通道，不靠搜索兜底。他的定位是<strong>危机筹码派</strong>，与右侧动量相反——当反向情绪指标用。</p>
-      <div class="meta">口令：<span class="kbd">唐史主任日报</span></div>
-    </div>
-  </div>
+  <div class="grid" data-grid="today"></div>
 </section>
 
-<!-- ============ 02 公网 ============ -->
-<section id="pub">
+<!-- 02 公网 -->
+<section id="pub" class="sec">
   <div class="sec-head"><span class="num">02</span><h2>公网直达</h2><span class="cnt" data-count></span></div>
   <p class="sec-desc">任何网络都能开，手机直接点。链接发微信也不怕对方没环境。</p>
-
-  <div class="grid">
-    <a class="card" href="https://paoshanniu.github.io/sleep-note-2026/" target="_blank" rel="noopener" data-kw="睡眠 失眠 3点 醒 cbt 深度睡眠 报告">
-      <div class="card-top"><span class="k">HEALTH · 2026-12</span><span class="tag pub">公网</span></div>
-      <h3>科学睡眠行动报告</h3>
-      <p>12 节 + 4 张内联 SVG。核心：3 点醒是生理窗口叠维持因素，杠杆是 CBT-I，不是补剂。</p>
-      <div class="meta">paoshanniu.github.io/sleep-note-2026</div>
-    </a>
-
-    <a class="card" href="https://paoshanniu.github.io/cardio-notes/" target="_blank" rel="noopener" data-kw="血压 血脂 他汀 降压药 心血管 雪球 拆解">
-      <div class="card-top"><span class="k">HEALTH · 2026-12</span><span class="tag pub">公网</span></div>
-      <h3>血压 · 血脂 · 他汀</h3>
-      <p>两篇：雪球 60 图系统拆解、他汀跟踪底稿（体检号已脱敏）。用药这件事只为自己服务。</p>
-      <div class="meta">paoshanniu.github.io/cardio-notes</div>
-    </a>
-
-    <a class="card" href="https://paoshanniu.github.io/ascend-1129/" target="_blank" rel="noopener" data-kw="昇腾 华为 hbm bis 算力 四大变量 核查">
-      <div class="card-top"><span class="k">RESEARCH · 2026-11</span><span class="tag pub">公网</span></div>
-      <h3>昇腾「四大变量」核查</h3>
-      <p>四条逐一定性：真 / 过头 / 半真 / 假。关键纠偏——11-27 大阳线首因是政策 beta，不是 alpha。</p>
-      <div class="meta">paoshanniu.github.io/ascend-1129</div>
-    </a>
-
-    <a class="card" href="https://paoshanniu.github.io/domestic-compute-1202/" target="_blank" rel="noopener" data-kw="国产算力 分层 13章 深度 报告 echarts 华为 寒武纪 海光">
-      <div class="card-top"><span class="k">RESEARCH · 2026-12</span><span class="tag pub">公网</span></div>
-      <h3>国产算力受益分层</h3>
-      <p>13 章 / 9 张内联 ECharts。附微信速览页与 1080 长图，适合直接转发。</p>
-      <div class="meta">paoshanniu.github.io/domestic-compute-1202</div>
-    </a>
-
-    <a class="card amber" href="https://niuhui.top" target="_blank" rel="noopener" data-kw="工作台 交易 仓位 持仓 复盘 日志 买前十问 秘笈 edgeone 腾讯云">
-      <div class="card-top"><span class="k">SYSTEM · 2026-09</span><span class="tag warn">数据停更</span></div>
-      <h3>MR.牛 实战投资工作台</h3>
-      <p>6 页签：信号墙 / 个股体检 / 仓位计算 / 持仓五查 / 交易日志 / 秘笈速查。数据停在 09-30。</p>
-      <div class="meta">niuhui.top · HTTPS 可开，HTTP 不通</div>
-    </a>
-
-    <a class="card" href="https://paoshanniu.github.io/btc-kline/" target="_blank" rel="noopener" data-kw="btc 比特币 k线 4h 图表">
-      <div class="card-top"><span class="k">TOOL · 单文件</span><span class="tag pub">公网</span></div>
-      <h3>BTC 4H K 线</h3>
-      <p>单文件轻量图表，随手看大势。不是交易标的，只当风险偏好温度计。</p>
-      <div class="meta">paoshanniu.github.io/btc-kline</div>
-    </a>
-  </div>
+  <div class="grid" data-grid="pub"></div>
 </section>
 
-<!-- ============ 03 家中 ============ -->
-<section id="lan">
+<!-- 03 家中 -->
+<section id="lan" class="sec">
   <div class="sec-head"><span class="num">03</span><h2>只在家里能用</h2><span class="cnt" data-count></span></div>
-  <p class="sec-desc">同一 WiFi + 电脑开机才通。<strong>这些不是公网</strong>，出门就失效——别再在咖啡馆点它们。</p>
-
-  <div class="grid">
-    <a class="card green" href="http://192.168.3.4:8901/" target="_blank" rel="noopener" data-kw="手机 看板 8901 选股 板块 自选 温度 四层漏斗">
-      <div class="card-top"><span class="k">LAN · 8901</span><span class="tag lan">局域网</span></div>
-      <h3>MR.牛 手机看板</h3>
-      <p>四页签：概览 / 选股 / 板块 / 自选 + 个股抽屉。读 rps.db，只读不改。用「启动.bat」拉起。</p>
-      <div class="meta">192.168.3.4:8901 · 需先启动</div>
-    </a>
-
-    <a class="card" href="http://192.168.3.4:8902/" target="_blank" rel="noopener" data-kw="8902 投资工作台 本地 副本">
-      <div class="card-top"><span class="k">LAN · 8902</span><span class="tag lan">局域网</span></div>
-      <h3>实战工作台（本地副本）</h3>
-      <p>niuhui.top 的本机版，改起来不用重新部署。调试界面、改文案先在这里看效果。</p>
-      <div class="meta">192.168.3.4:8902 · 需先启动</div>
-    </a>
-
-    <a class="card amber" href="http://127.0.0.1:47841/" target="_blank" rel="noopener" data-kw="rps 47841 桌面端 复刻 rpshelper 板块 北向 基本面">
-      <div class="card-top"><span class="k">LOCAL · 47841</span><span class="tag loc">本机</span></div>
-      <h3>RPS 桌面端</h3>
-      <p>复刻 rpshelper 8 模块：本地自算 RPS（2 位小数）+ 通达信板块 + 腾讯快照 + 东财基本面/北向。</p>
-      <div class="meta">127.0.0.1:47841 · 通常常驻</div>
-    </a>
-
-    <a class="card" href="http://127.0.0.1:1762/" target="_blank" rel="noopener" data-kw="dsh 控制台 gui 1762 对话">
-      <div class="card-top"><span class="k">LOCAL · 1762</span><span class="tag loc">本机</span></div>
-      <h3>DSH 控制台</h3>
-      <p>就是你现在跟我说话的地方。电脑端开的这个页面，手机端是鸿蒙 App 直连同一会话。</p>
-      <div class="meta">127.0.0.1:1762 · 需登录态</div>
-    </a>
-  </div>
+  <p class="sec-desc">同一 WiFi + 设备开机才通。<strong>这些不是公网</strong>，出门就失效——出门请用「公网直达」里的驾驶舱快照。</p>
+  <div class="grid" data-grid="lan"></div>
 </section>
 
-<!-- ============ 04 研究 ============ -->
-<section id="proj">
+<!-- 04 研究 -->
+<section id="proj" class="sec">
   <div class="sec-head"><span class="num">04</span><h2>研究项目</h2><span class="cnt" data-count></span></div>
   <p class="sec-desc">代码和库都在这台电脑上。要动它们，跟我说一句就行，不用自己开命令行。</p>
-
-  <div class="grid">
-    <div class="card static" data-kw="stockhawk sqlite 日线 周线 月线 增量 16:30 腾讯云">
-      <div class="card-top"><span class="k">PROJ · StockHawk</span><span class="tag loc">本机</span></div>
-      <h3>StockHawk 数据库</h3>
-      <p>日 / 周 / 月 K 线 SQLite 库，交易日 16:30 增量更新，幂等可重跑。腾讯云 Ubuntu + crontab 也在跑。</p>
-      <div class="meta">C:\Users\niu28\WorkBuddy\StockHawk</div>
-    </div>
-
-    <div class="card static" data-kw="claw 选股 漏斗 taoboshi ma888 强势 微信 推送">
-      <div class="card-top"><span class="k">PROJ · Claw</span><span class="tag loc">本机</span></div>
-      <h3>Claw 选股流水线</h3>
-      <p>四层漏斗、MA888 回踩、强势股 + 可视化、微信推送图。15:30 筛选 → 16:00 推送 → 16:30 更新。</p>
-      <div class="meta">C:\Users\niu28\WorkBuddy\Claw</div>
-    </div>
-
-    <div class="card static" data-kw="stock-screen 选股 引擎 毫秒 本地 query">
-      <div class="card-top"><span class="k">PROJ · screen</span><span class="tag loc">本机</span></div>
-      <h3>stock-screen 本地引擎</h3>
-      <p>零网络、毫秒级。strong / breakout / stock / rank / status 五个子命令，我直接调。</p>
-      <div class="meta">C:\Users\niu28\WorkBuddy\stock-screen</div>
-    </div>
-
-    <div class="card static purple" data-kw="秘籍 秘笈 pdf 趋势 交易 体系 方法论 一页交易卡">
-      <div class="card-top"><span class="k">DOC · 1.5MB</span><span class="tag loc">本机</span></div>
-      <h3>MR.牛 投资体系秘籍</h3>
-      <p>趋势交易实战体系 PDF + 一页交易卡 + 11 张可视化图谱。买点、仓位、情景矩阵都在里面。</p>
-      <div class="meta">D:\Kimi存储\kimi\workspace\MR牛投资体系秘籍</div>
-    </div>
-
-    <div class="card static" data-kw="rps 桌面 47841 python 本地 自算">
-      <div class="card-top"><span class="k">PROJ · RPS</span><span class="tag loc">本机</span></div>
-      <h3>RPS 桌面端源码</h3>
-      <p>Python http.server + 原生 JS，端口 47841。RPS 偏差 ≤0.44，单季同比与官网完全一致。</p>
-      <div class="meta">D:\DSH\rps-desktop</div>
-    </div>
-
-    <div class="card static" data-kw="复盘 研报 报告 库 reports html 国产算力 deepinfer">
-      <div class="card-top"><span class="k">DOC · 报告仓</span><span class="tag loc">本机</span></div>
-      <h3>报告仓</h3>
-      <p>历史深度报告与微信长图统一放这里，按日期命名。找旧稿先看这个目录，别再翻聊天记录。</p>
-      <div class="meta">D:\DSH\reports</div>
-    </div>
-  </div>
+  <div class="grid" data-grid="proj"></div>
 </section>
 
-<!-- ============ 05 健康 ============ -->
-<section id="health">
+<!-- 05 健康 -->
+<section id="health" class="sec">
   <div class="sec-head"><span class="num">05</span><h2>健康档案</h2><span class="cnt" data-count></span></div>
-  <p class="sec-desc">数据在 <code style="font-family:var(--mono);font-size:12px;color:var(--tx2)">D:\DSH\health\</code>，拍照读数由我录入。这里只放入口，不写诊断。</p>
-
-  <div class="grid">
-    <div class="card static green" data-kw="血压 记录 家庭 均值 晨峰 居家">
-      <div class="card-top"><span class="k">VITALS · 每日</span><span class="tag loc">本机</span></div>
-      <h3>血压记录</h3>
-      <p>家庭自测，均值稳定在正常范围。腕式 + 举腕会假低，冷刺激会假高——先看条件再看数。</p>
-      <div class="meta">血压记录.md · 本地档案</div>
-    </div>
-
-    <div class="card static green" data-kw="血糖 cgm 动态 餐后 胰岛素">
-      <div class="card-top"><span class="k">VITALS · CGM</span><span class="tag loc">本机</span></div>
-      <h3>血糖记录</h3>
-      <p>CGM 夜间曲线平稳。复查时按医嘱加做空腹胰岛素。</p>
-      <div class="meta">血糖记录.md</div>
-    </div>
-
-    <div class="card static amber" data-kw="体检 报告 颈动脉 2026-10-28 档案">
-      <div class="card-top"><span class="k">EXAM · 2026-10-28</span><span class="tag loc">本机</span></div>
-      <h3>体检解读（40 页）</h3>
-      <p>已按指南完成危险分层并设定目标值。具体指标只在本地档案，不在此页展示。</p>
-      <div class="meta">2026-10-28 · 本地档案</div>
-    </div>
-
-    <div class="card static amber" data-kw="他汀 复查 剂量 12-15">
-      <div class="card-top"><span class="k">MED · 跟踪中</span><span class="tag loc">本机</span></div>
-      <h3>他汀跟踪底稿</h3>
-      <p>现行方案降幅可能不够，12-15 复查后决定是否联合用药。具体剂量见本地档案。</p>
-      <div class="meta">他汀用药跟踪底稿_20261206.html</div>
-    </div>
-
-    <div class="card static purple" data-kw="运动 跑步 心率 恢复 vdot">
-      <div class="card-top"><span class="k">TRAIN · 跑步</span><span class="tag loc">本机</span></div>
-      <h3>跑步与恢复</h3>
-      <p>轻松跑按心率区间控制，质量课之间留足恢复，别连着排。成绩与心率明细见本地档案。</p>
-      <div class="meta">D:\DSH\health\ · 本地档案</div>
-    </div>
-
-    <div class="card static" data-kw="心血管 干预 方案 动脉 粥样 硬化">
-      <div class="card-top"><span class="k">PLAN · 综合干预</span><span class="tag loc">本机</span></div>
-      <h3>心血管综合干预方案</h3>
-      <p>动脉粥样硬化干预的整体方案：药物、运动、饮食、复查节奏，一张图说清。</p>
-      <div class="meta">动脉粥样硬化综合干预方案_20261101.html</div>
-    </div>
-  </div>
+  <p class="sec-desc">数据在 <code>D:\DSH\health\</code>，拍照读数由我录入。这里只放入口，不写诊断，也不写任何医学数值。</p>
+  <div class="grid" data-grid="health"></div>
 </section>
 
-<!-- ============ 06 记忆 ============ -->
-<section id="sys">
+<!-- 06 系统 -->
+<section id="sys" class="sec">
   <div class="sec-head"><span class="num">06</span><h2>记忆与工具</h2><span class="cnt" data-count></span></div>
-  <p class="sec-desc">让我"记得住"的东西都在这里。改之前会先跟你说。</p>
-
-  <div class="grid">
-    <div class="card static" data-kw="记忆 core index 记忆仓 dsh桌面端 memory">
-      <div class="card-top"><span class="k">SYS · 四层</span><span class="tag loc">本机</span></div>
-      <h3>记忆仓</h3>
-      <p>CORE（每次必读）→ INDEX（索引）→ topics（按需 1–2 个）→ sessions（冷库，给线索才检索）。</p>
-      <div class="meta">D:\DSH桌面端\memory\</div>
-    </div>
-
-    <div class="card static" data-kw="技能 skills 库 agents 股票 7个 weread">
-      <div class="card-top"><span class="k">SYS · 技能</span><span class="tag loc">本机</span></div>
-      <h3>技能库</h3>
-      <p>股票类 7 个 + 微信读书。说场景自动匹配，不用记名字。</p>
-      <div class="meta">C:\Users\niu28\.agents\skills\</div>
-    </div>
-
-    <div class="card static purple" data-kw="ima 知识库 跑山牛 选股合集 归档">
-      <div class="card-top"><span class="k">SYS · 知识库</span><span class="tag loc">本机</span></div>
-      <h3>IMA 两个库</h3>
-      <p>「跑山牛股票模型库」放深度报告，「Mr.牛的每日自动选股合集」放每日结果。</p>
-      <div class="meta">ima.qq.com · 桌面有快捷方式</div>
-    </div>
-
-    <div class="card static" data-kw="github pages 发布 公域 链接 五步法 contents api">
-      <div class="card-top"><span class="k">SYS · 发布</span><span class="tag loc">本机</span></div>
-      <h3>公网发布五步法</h3>
-      <p>不走 git push（会报 SEC_E_NO_CREDENTIALS），直接 GitHub Contents API。要发新页面喊我。</p>
-      <div class="meta">topics\公网发布.md · paoshanniu</div>
-    </div>
-
-    <div class="card static green" data-kw="小红书 跑步 账号 内容 周五">
-      <div class="card-top"><span class="k">SYS · 内容</span><span class="tag loc">本机</span></div>
-      <h3>小红书跑步内容</h3>
-      <p>每周五固定一篇。素材从跑步记录里长出来，不硬凑。</p>
-      <div class="meta">每周五 · 定时</div>
-    </div>
-
-    <div class="card static" data-kw="本页 工作台 入口 hub 说明">
-      <div class="card-top"><span class="k">SYS · 本页</span><span class="tag pub">公网</span></div>
-      <h3>关于这个工作台</h3>
-      <p>纯静态单文件，零依赖、零服务器。加桌面当 App 用：浏览器菜单 →「添加到桌面」。</p>
-      <div class="meta">更新方式：跟我说「更新工作台」</div>
-    </div>
-  </div>
+  <p class="sec-desc">让我「记得住」的东西都在这里。改之前会先跟你说。</p>
+  <div class="grid" data-grid="sys"></div>
 </section>
 
-<div class="empty" id="empty">没有匹配的条目，换个词试试。</div>
-
+<div class="empty" id="empty">没有匹配的条目。<b>换个词</b>，或点「全部」重置筛选。</div>
 </main>
 
-<footer>
-  <div>数据截至 2026-12-11 · 本地服务地址基于当前 WiFi（192.168.3.4），换网会变</div>
+<footer class="foot">
+  <div class="row"><span>数据截至 <b id="footDate">2026-12-17</b> · 公开页不放医学数值 · 本地服务地址随网络变化</span><span>出门 → 用「驾驶舱」公网快照</span></div>
   <div>股票相关内容仅为个人研究记录，<strong>不构成投资建议</strong>；历史数据不代表未来表现。</div>
-  <div class="wm">MR.牛 · WORKBENCH · 单文件静态页</div>
+  <div class="wm">MR.牛 · WORKBENCH v2 · 纯静态 PWA · 零依赖 · 可离线</div>
 </footer>
-
 </div>
+
+<!-- install sheet -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-back" id="shBack"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <button class="x" id="shClose" aria-label="关闭">×</button>
+    <div class="sheet-k">INSTALL · 安装到桌面</div>
+    <h2 id="shTitle">把工作台装到桌面</h2>
+    <p class="sheet-sub" id="shSub">装一次，之后像 App 一样从桌面/开始菜单打开，独立窗口、断网也能看见入口。</p>
+    <ol id="shSteps"></ol>
+    <div class="sheet-actions">
+      <button class="btn" id="shCopy">复制本站链接</button>
+      <button class="btn primary" id="shOk">知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  "use strict";
+'use strict';
+/* ============ 入口数据（纯静态，无外部请求） ============ */
+var CARDS = [
+ /* ---- 01 今天 ---- */
+ {id:'daily-breadth', sec:'today', tone:'green', tag:'loc', kicker:'DAILY · 15:30', title:'每日盘面 / 宽度报告', kw:'盘面 宽度 广度 报告 每日 收盘',
+  desc:'五维框架：广度 + 20 日价值相对动量 + 距 50 日线极值 + 两融方向。产出单文件 HTML。', meta:'口令：每日盘面分析'},
+ {id:'daily-csv', sec:'today', tone:'amber', tag:'loc', kicker:'DAILY · 15:30', title:'强势股 CSV', kw:'强势股 csv 选股结果 桌面 15:30',
+  desc:'每日 15:30 自动落盘，桌面上「选股结果」文件夹，按日期命名，微信同步推送。', meta:'C:\\Users\\niu28\\Desktop\\选股结果\\'},
+ {id:'tangshi', sec:'today', tone:'purple', tag:'loc', kicker:'DAILY · 不定时', title:'唐史主任日报', kw:'唐史 主任 日报 微博 观点 反向 情绪',
+  desc:'微博直读通道，不靠搜索兜底。他的定位是<strong>危机筹码派</strong>，与右侧动量相反——当反向情绪指标用。', meta:'口令：唐史主任日报'},
 
-  /* ---------- 时钟与交易时段 ---------- */
-  var clock=document.getElementById('clock'),
-      dateline=document.getElementById('dateline'),
-      sessionPill=document.getElementById('session');
+ /* ---- 02 公网 ---- */
+ {id:'cockpit', sec:'pub', tone:'gold', tag:'pub', kicker:'COCKPIT · 每个交易日', title:'MR.牛 · 驾驶舱', href:'console/', kw:'驾驶舱 选股 漏斗 温度 rps 个股 体检 看板 快照 指数 etf',
+  desc:'今日温度、四层漏斗、板块 RPS、六维体检与成长体检。公开快照<strong>不含自选</strong>，可装到桌面。', meta:'paoshanniu.github.io/niu-hub/console/'},
+ {id:'sleep', sec:'pub', tone:'green', tag:'pub', kicker:'HEALTH · 2026-12', title:'科学睡眠行动报告', href:'https://paoshanniu.github.io/sleep-note-2026/', kw:'睡眠 失眠 3点 醒 cbt 深度睡眠 报告',
+  desc:'12 节 + 4 张内联 SVG。核心：3 点醒是生理窗口叠维持因素，杠杆是 CBT-I，不是补剂。', meta:'paoshanniu.github.io/sleep-note-2026'},
+ {id:'cardio', sec:'pub', tone:'green', tag:'pub', kicker:'HEALTH · 2026-12', title:'血压 · 血脂 · 他汀', href:'https://paoshanniu.github.io/cardio-notes/', kw:'血压 血脂 他汀 降压药 心血管 雪球 拆解',
+  desc:'两篇：雪球 60 图系统拆解、他汀跟踪底稿（体检号已脱敏）。用药这件事只为自己服务。', meta:'paoshanniu.github.io/cardio-notes'},
+ {id:'ascend', sec:'pub', tag:'pub', kicker:'RESEARCH · 2026-11', title:'昇腾「四大变量」核查', href:'https://paoshanniu.github.io/ascend-1129/', kw:'昇腾 华为 hbm bis 算力 四大变量 核查',
+  desc:'四条逐一定性：真 / 过头 / 半真 / 假。关键纠偏——11-27 大阳线首因是政策 beta，不是 alpha。', meta:'paoshanniu.github.io/ascend-1129'},
+ {id:'domestic', sec:'pub', tag:'pub', kicker:'RESEARCH · 2026-12', title:'国产算力受益分层', href:'https://paoshanniu.github.io/domestic-compute-1202/', kw:'国产算力 分层 13章 深度 报告 echarts 华为 寒武纪 海光',
+  desc:'13 章 / 9 张内联 ECharts。附微信速览页与 1080 长图，适合直接转发。', meta:'paoshanniu.github.io/domestic-compute-1202'},
+ {id:'niuhui', sec:'pub', tone:'amber', tag:'warn', kicker:'SYSTEM · 2026-09', title:'MR.牛 实战投资工作台', href:'https://niuhui.top', kw:'工作台 交易 仓位 持仓 复盘 日志 买前十问 秘笈 edgeone 腾讯云',
+  desc:'6 页签：信号墙 / 个股体检 / 仓位计算 / 持仓五查 / 交易日志 / 秘笈速查。数据停在 09-30。', meta:'niuhui.top · HTTPS 可开，HTTP 不通'},
+ {id:'btc', sec:'pub', tag:'pub', kicker:'TOOL · 单文件', title:'BTC 4H K 线', href:'https://paoshanniu.github.io/btc-kline/', kw:'btc 比特币 k线 4h 图表',
+  desc:'单文件轻量图表，随手看大势。不是交易标的，只当风险偏好温度计。', meta:'paoshanniu.github.io/btc-kline'},
 
-  function pad(n){return n<10?'0'+n:''+n;}
-  var WD=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+ /* ---- 03 家中 ---- */
+ {id:'cockpit-nas', sec:'lan', tone:'green', tag:'lan', kicker:'LAN · 8901 · NAS', title:'驾驶舱 · NAS 局域网版', href:'http://192.168.3.88:8901/', kw:'驾驶舱 看板 局域网 nas 8901 自选 选股 板块 温度 四层漏斗',
+  desc:'NAS 常驻，交易日收盘后自动更新；同一 WiFi 下手机直接开。含<strong>自选</strong>（只在本机网络）。', meta:'192.168.3.88:8901 · 需同一 WiFi'},
+ {id:'cockpit-local', sec:'lan', tone:'green', tag:'loc', kicker:'LOCAL · 8901', title:'驾驶舱 · 本机实时版', href:'http://127.0.0.1:8901/', kw:'驾驶舱 看板 本机 8901 实时 选股 板块 自选 温度 四层漏斗',
+  desc:'这台电脑上的实时版：rps.db 每 5 分钟自动同步到 NAS；手机出门看公网快照，在家看 NAS 版。', meta:'127.0.0.1:8901 · 本机可开'},
+ {id:'rps-desktop', sec:'lan', tone:'amber', tag:'loc', kicker:'LOCAL · 47841', title:'RPS 桌面端', href:'http://127.0.0.1:47841/', kw:'rps 47841 桌面端 复刻 rpshelper 板块 北向 基本面',
+  desc:'复刻 rpshelper 8 模块：本地自算 RPS（2 位小数）+ 通达信板块 + 腾讯快照 + 东财基本面/北向。', meta:'127.0.0.1:47841 · 通常常驻'},
+ {id:'dsh-console', sec:'lan', tag:'loc', kicker:'LOCAL · 10137', title:'DSH 控制台', href:'http://127.0.0.1:10137/', kw:'dsh 控制台 gui 10137 对话 会话 手机',
+  desc:'就是你现在跟我说话的地方。电脑端 10137，手机端是鸿蒙 App 直连同一会话。', meta:'127.0.0.1:10137 · 需登录态'},
+ {id:'workbench-local', sec:'lan', tone:'amber', tag:'loc', kicker:'LAN · 8902 · 备用', title:'实战工作台（本地副本）', kw:'8902 投资工作台 本地 副本 niuhui',
+  desc:'niuhui.top 的本机副本，当前没在运行。要用的话跟我说一声，我把 8902 拉起来。', meta:'D:\\DSH\\stock-console\\workbench · 8902（未运行）'},
 
-  function phase(d){
-    var day=d.getDay(), m=d.getHours()*60+d.getMinutes();
-    if(day===0||day===6) return {t:'周末休市',c:'closed'};
-    if(m<9*60+15) return {t:'未开盘',c:'closed'};
-    if(m<9*60+30) return {t:'集合竞价',c:'wait'};
-    if(m<11*60+30) return {t:'上午盘',c:'open'};
-    if(m<13*60) return {t:'午间休市',c:'wait'};
-    if(m<15*60) return {t:'下午盘',c:'open'};
-    return {t:'已收盘',c:'closed'};
+ /* ---- 04 研究 ---- */
+ {id:'stockhawk', sec:'proj', tag:'loc', kicker:'PROJ · StockHawk', title:'StockHawk 数据库', kw:'stockhawk sqlite 日线 周线 月线 增量 16:30 腾讯云',
+  desc:'日 / 周 / 月 K 线 SQLite 库，交易日 16:30 增量更新，幂等可重跑。腾讯云 Ubuntu + crontab 也在跑。', meta:'C:\\Users\\niu28\\WorkBuddy\\StockHawk'},
+ {id:'claw', sec:'proj', tag:'loc', kicker:'PROJ · Claw', title:'Claw 选股流水线', kw:'claw 选股 漏斗 taoboshi ma888 强势 微信 推送',
+  desc:'四层漏斗、MA888 回踩、强势股 + 可视化、微信推送图。15:30 筛选 → 16:00 推送 → 16:30 更新。', meta:'C:\\Users\\niu28\\WorkBuddy\\Claw'},
+ {id:'stock-screen', sec:'proj', tag:'loc', kicker:'PROJ · screen', title:'stock-screen 本地引擎', kw:'stock-screen 选股 引擎 毫秒 本地 query',
+  desc:'零网络、毫秒级。strong / breakout / stock / rank / status 五个子命令，我直接调。', meta:'C:\\Users\\niu28\\WorkBuddy\\stock-screen'},
+ {id:'miji', sec:'proj', tone:'purple', tag:'loc', kicker:'DOC · 1.5MB', title:'MR.牛 投资体系秘籍', kw:'秘籍 秘笈 pdf 趋势 交易 体系 方法论 一页交易卡',
+  desc:'趋势交易实战体系 PDF + 一页交易卡 + 11 张可视化图谱。买点、仓位、情景矩阵都在里面。', meta:'D:\\Kimi存储\\kimi\\workspace\\MR牛投资体系秘籍'},
+ {id:'rps-src', sec:'proj', tag:'loc', kicker:'PROJ · RPS', title:'RPS 桌面端源码', kw:'rps 桌面 47841 python 本地 自算',
+  desc:'Python http.server + 原生 JS，端口 47841。RPS 偏差 ≤0.44，单季同比与官网完全一致。', meta:'D:\\DSH\\rps-desktop'},
+ {id:'reports', sec:'proj', tag:'loc', kicker:'DOC · 报告仓', title:'报告仓', kw:'复盘 研报 报告 库 reports html 国产算力 deepinfer',
+  desc:'历史深度报告与微信长图统一放这里，按日期命名。找旧稿先看这个目录，别再翻聊天记录。', meta:'D:\\DSH\\reports'},
+
+ /* ---- 05 健康 ---- */
+ {id:'bp', sec:'health', tone:'green', tag:'loc', kicker:'VITALS · 每日', title:'血压记录', kw:'血压 记录 家庭 均值 晨峰 居家',
+  desc:'家庭自测，均值稳定在正常范围。腕式 + 举腕会假低，冷刺激会假高——先看条件再看数。', meta:'血压记录.md · 本地档案'},
+ {id:'bg', sec:'health', tone:'green', tag:'loc', kicker:'VITALS · CGM', title:'血糖记录', kw:'血糖 cgm 动态 餐后 胰岛素',
+  desc:'CGM 夜间曲线平稳。复查时按医嘱加做空腹胰岛素。', meta:'血糖记录.md'},
+ {id:'exam', sec:'health', tone:'amber', tag:'loc', kicker:'EXAM · 2026-10-28', title:'体检解读（40 页）', kw:'体检 报告 颈动脉 2026-10-28 档案',
+  desc:'已按指南完成危险分层并设定目标值。具体指标只在本地档案，不在此页展示。', meta:'2026-10-28 · 本地档案'},
+ {id:'statin', sec:'health', tone:'amber', tag:'loc', kicker:'MED · 跟踪中', title:'他汀跟踪底稿', kw:'他汀 复查 剂量 12-15',
+  desc:'现行方案降幅可能不够，12-15 复查后决定是否联合用药。具体剂量见本地档案。', meta:'他汀用药跟踪底稿_20261206.html'},
+ {id:'run', sec:'health', tone:'purple', tag:'loc', kicker:'TRAIN · 跑步', title:'跑步与恢复', kw:'运动 跑步 心率 恢复 vdot',
+  desc:'轻松跑按心率区间控制，质量课之间留足恢复，别连着排。成绩与心率明细见本地档案。', meta:'D:\\DSH\\health\\ · 本地档案'},
+ {id:'cardio-plan', sec:'health', tag:'loc', kicker:'PLAN · 综合干预', title:'心血管综合干预方案', kw:'心血管 干预 方案 动脉 粥样 硬化',
+  desc:'动脉粥样硬化干预的整体方案：药物、运动、饮食、复查节奏，一张图说清。', meta:'动脉粥样硬化综合干预方案_20261101.html'},
+
+ /* ---- 06 系统 ---- */
+ {id:'memory', sec:'sys', tag:'loc', kicker:'SYS · 四层', title:'记忆仓', kw:'记忆 core index 记忆仓 dsh桌面端 memory',
+  desc:'CORE（每次必读）→ INDEX（索引）→ topics（按需 1–2 个）→ sessions（冷库，给线索才检索）。', meta:'D:\\DSH桌面端\\memory\\'},
+ {id:'skills', sec:'sys', tag:'loc', kicker:'SYS · 技能', title:'技能库', kw:'技能 skills 库 agents 股票 7个 weread',
+  desc:'股票类 7 个 + 微信读书。说场景自动匹配，不用记名字。', meta:'C:\\Users\\niu28\\.agents\\skills\\'},
+ {id:'ima', sec:'sys', tone:'purple', tag:'loc', kicker:'SYS · 知识库', title:'IMA 两个库', kw:'ima 知识库 跑山牛 选股合集 归档',
+  desc:'「跑山牛股票模型库」放深度报告，「Mr.牛的每日自动选股合集」放每日结果。', meta:'ima.qq.com · 桌面有快捷方式'},
+ {id:'publish', sec:'sys', tag:'loc', kicker:'SYS · 发布', title:'公网发布五步法', kw:'github pages 发布 公域 链接 五步法 contents api',
+  desc:'不走 git push（会报 SEC_E_NO_CREDENTIALS），直接 GitHub Contents API。要发新页面喊我。', meta:'topics\\公网发布.md · paoshanniu'},
+ {id:'xhs', sec:'sys', tone:'green', tag:'loc', kicker:'SYS · 内容', title:'小红书跑步内容', kw:'小红书 跑步 账号 内容 周五',
+  desc:'每周五固定一篇。素材从跑步记录里长出来，不硬凑。', meta:'每周五 · 定时'},
+ {id:'about', sec:'sys', tag:'pub', kicker:'SYS · 本页', title:'关于这个工作台', kw:'本页 工作台 入口 hub 说明 安装 pwa 离线',
+  desc:'工作台 v2：PWA 可安装到桌面、离线可开。搜索、收藏、深浅主题、口令复制都在；跟我说「更新工作台」即可更新。', meta:'v2 · MR.牛 · 2026-12-17'}
+];
+
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var TAG = {pub:'公网', lan:'局域网', loc:'本机', warn:'数据停更'};
+var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.5 6.9 19.3l1.1-5.7-4.3-4 5.8-.7z"/></svg>';
+var STAR_ON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.5 6.9 19.3l1.1-5.7-4.3-4 5.8-.7z"/></svg>';
+var LS_THEME = 'mrn_hub_theme', LS_FAV = 'mrn_hub_favs';
+var favs = [];
+try { favs = JSON.parse(localStorage.getItem(LS_FAV) || '[]'); if(!Array.isArray(favs)) favs = []; } catch(e) { favs = []; }
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function safeHref(h){ return /^(https?:|\/|\.?\/|#)/.test(h) ? h : '#'; }
+
+function cardHtml(c){
+  var isLink = !!c.href;
+  var body = '<div class="card-top"><span class="k">' + esc(c.kicker) + '</span><span class="tag ' + c.tag + '">' + TAG[c.tag] + '</span></div>' +
+    '<h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p><div class="cmeta">' + esc(c.meta) + '</div>';
+  var main = isLink
+    ? '<a class="cardlink" href="' + esc(safeHref(c.href)) + '"' + (/^https?:/.test(c.href) ? ' target="_blank" rel="noopener"' : '') + '>' + body + '<span class="go" aria-hidden="true">↗</span></a>'
+    : '<div class="cardlink static">' + body + '</div>';
+  var on = favs.indexOf(c.id) >= 0;
+  return '<div class="card ' + (c.tone || '') + (isLink ? '' : ' static') + '" data-id="' + c.id + '" data-sec="' + c.sec + '" data-tag="' + c.tag + '" data-kw="' + esc(c.kw || '') + '">' +
+    '<button type="button" class="fav' + (on ? ' on' : '') + '" data-fav="' + c.id + '" aria-label="' + (on ? '取消收藏 ' : '收藏 ') + esc(c.title) + '" aria-pressed="' + on + '">' + (on ? STAR_ON : STAR) + '</button>' + main + '</div>';
+}
+
+/* ============ render ============ */
+CARDS.forEach(function(c){ var g = $('[data-grid="' + c.sec + '"]'); if(g) g.insertAdjacentHTML('beforeend', cardHtml(c)); });
+
+/* ============ toast ============ */
+var toastEl = $('#toast'), toastTimer = 0;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+}
+
+/* ============ favorites ============ */
+function saveFavs(){ try { localStorage.setItem(LS_FAV, JSON.stringify(favs)); } catch(e){} }
+function syncFavUI(){
+  $$('.fav').forEach(function(b){
+    var id = b.getAttribute('data-fav'); var on = favs.indexOf(id) >= 0;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = on ? STAR_ON : STAR;
+    var t = b.getAttribute('aria-label').replace(/^取消收藏 |^收藏 /, on ? '取消收藏 ' : '收藏 ');
+    b.setAttribute('aria-label', t);
+  });
+  $('#favCount').textContent = favs.length;
+}
+document.addEventListener('click', function(e){
+  var f = e.target.closest && e.target.closest('.fav');
+  if(!f) return;
+  e.preventDefault(); e.stopPropagation();
+  var id = f.getAttribute('data-fav'); var i = favs.indexOf(id);
+  if(i >= 0){ favs.splice(i,1); toast('已取消收藏'); } else { favs.push(id); toast('已收藏 · 点「★ 收藏」只看它'); }
+  saveFavs(); syncFavUI(); applyFilter();
+});
+
+/* ============ filter / search ============ */
+var state = { q: '', filter: 'all' };
+var qEl = $('#q'), qClear = $('#qClear'), emptyEl = $('#empty');
+function applyFilter(){
+  var kw = state.q.trim().toLowerCase();
+  var total = 0;
+  $$('.card').forEach(function(el){
+    var hay = (el.textContent + ' ' + (el.getAttribute('data-kw') || '')).toLowerCase();
+    var okQ = !kw || hay.indexOf(kw) >= 0;
+    var f = state.filter;
+    var sec = el.getAttribute('data-sec');
+    var okF = f === 'all' || (f === 'fav' ? favs.indexOf(el.getAttribute('data-id')) >= 0
+      : (f === 'pub' ? sec === 'pub' : f === 'lan' ? sec === 'lan' : el.getAttribute('data-tag') === 'loc'));
+    var show = okQ && okF;
+    el.classList.toggle('hide', !show);
+    if(show) total++;
+  });
+  $$('section.sec').forEach(function(sec){
+    var vis = $$('.card:not(.hide)', sec).length;
+    sec.classList.toggle('hide', (kw || state.filter !== 'all') && vis === 0);
+    var cnt = $('[data-count]', sec);
+    if(cnt) cnt.textContent = vis + ' 条';
+  });
+  emptyEl.classList.toggle('show', total === 0);
+  qClear.classList.toggle('show', !!state.q);
+}
+qEl.addEventListener('input', function(){ state.q = qEl.value; applyFilter(); });
+qClear.addEventListener('click', function(){ qEl.value = ''; state.q = ''; applyFilter(); qEl.focus(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === '/' && document.activeElement !== qEl && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName || '')){
+    e.preventDefault(); qEl.focus();
   }
-
-  function tick(){
-    var d=new Date();
-    clock.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-    dateline.textContent=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+WD[d.getDay()];
-    var p=phase(d);
-    sessionPill.className='pill '+p.c;
-    sessionPill.querySelector('span').textContent=p.t;
+  if(e.key === 'Escape'){
+    if(qEl.value){ qEl.value = ''; state.q = ''; applyFilter(); }
+    closeSheet();
   }
-  tick(); setInterval(tick,1000);
+});
+$$('.fchip').forEach(function(b){
+  b.addEventListener('click', function(){
+    $$('.fchip').forEach(function(x){ x.classList.toggle('on', x === b); });
+    state.filter = b.getAttribute('data-filter'); applyFilter();
+    if(state.filter === 'fav' && favs.length === 0) toast('还没有收藏：点卡片右上角的 ☆');
+  });
+});
 
-  /* ---------- 复查倒计时 ---------- */
-  (function(){
-    var target=new Date(2026,11,15,0,0,0);
-    var now=new Date();
-    var days=Math.ceil((target-now)/86400000);
-    var el=document.getElementById('daysleft'), box=document.getElementById('alert13');
-    if(days<0){ box.classList.add('hide'); return; }
-    el.textContent = days===0 ? '就是今天' : '还有 '+days+' 天';
-  })();
-
-  /* ---------- 复制口令 ---------- */
-  document.querySelectorAll('[data-copy]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var text=btn.getAttribute('data-copy');
-      function ok(){
-        btn.classList.add('done');
-        setTimeout(function(){btn.classList.remove('done');},1400);
-      }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(ok).catch(fallback);
-      }else{ fallback(); }
-      function fallback(){
-        var ta=document.createElement('textarea');
-        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
-        document.body.appendChild(ta); ta.select();
-        try{document.execCommand('copy');ok();}catch(e){}
-        document.body.removeChild(ta);
-      }
+/* ============ copy chips ============ */
+function copyText(text, ok){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); ok(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+$$('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    copyText(btn.getAttribute('data-copy'), function(){
+      btn.classList.add('done'); setTimeout(function(){ btn.classList.remove('done'); }, 1400);
+      toast('已复制口令，去 DSH 对话框粘贴');
     });
   });
+});
 
-  /* ---------- 搜索过滤 ---------- */
-  var q=document.getElementById('q'), empty=document.getElementById('empty');
-  var cards=[].slice.call(document.querySelectorAll('.card'));
-  var secs=[].slice.call(document.querySelectorAll('section'));
+/* ============ clock / session ============ */
+var WD = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function phase(d){
+  var day = d.getDay(), m = d.getHours()*60 + d.getMinutes();
+  if(day === 0 || day === 6) return {t:'周末休市', c:'closed'};
+  if(m < 9*60+15) return {t:'未开盘', c:'closed'};
+  if(m < 9*60+30) return {t:'集合竞价', c:'wait'};
+  if(m < 11*60+30) return {t:'上午盘', c:'open'};
+  if(m < 13*60) return {t:'午间休市', c:'wait'};
+  if(m < 15*60) return {t:'下午盘', c:'open'};
+  return {t:'已收盘', c:'closed'};
+}
+function greetText(h){ if(h < 5) return '夜深了，牛老师。'; if(h < 9) return '早上好，牛老师。'; if(h < 12) return '上午好，牛老师。'; if(h < 14) return '中午好，牛老师。'; if(h < 18) return '下午好，牛老师。'; return '晚上好，牛老师。'; }
+function tick(){
+  var d = new Date();
+  $('#clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  $('#wd').textContent = WD[d.getDay()];
+  $('#heroDate').textContent = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + WD[d.getDay()];
+  $('#greet').textContent = greetText(d.getHours());
+  var p = phase(d); var sp = $('#session');
+  sp.className = 'pill ' + p.c; sp.querySelector('span').textContent = p.t;
+}
+tick(); setInterval(tick, 1000);
 
-  function norm(s){return (s||'').toLowerCase();}
+/* ============ theme ============ */
+var btnTheme = $('#btnTheme'), icTheme = $('#icTheme');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem(LS_THEME, t); } catch(e){}
+  var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t === 'light' ? '#f3f0e8' : '#070b14');
+  icTheme.innerHTML = t === 'light'
+    ? '<path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5z"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  btnTheme.setAttribute('aria-label', t === 'light' ? '切换到深色主题' : '切换到浅色主题');
+}
+applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+btnTheme.addEventListener('click', function(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); });
 
-  q.addEventListener('input',function(){
-    var kw=norm(q.value.trim());
-    document.body.classList.toggle('filtering',!!kw);
+/* ============ snapshot from console public data ============ */
+function fmt(n, d){ return Number(n).toLocaleString('zh-CN', {minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d}); }
+function moodOf(t){ if(t >= 75) return '过热'; if(t >= 55) return '偏暖'; if(t >= 35) return '分歧'; return '冰点'; }
+function renderSnap(d){
+  var el = $('#snap');
+  if(!d || d.temperature == null){ el.innerHTML = '<div class="snap-skel">今天快照没取到。<a href="console/" style="color:var(--blue)">直接打开驾驶舱 →</a></div>'; return; }
+  var t = d.temperature, st = d.stats || {}, fn = d.funnel || {};
+  var idx = (d.indexes || []).filter(function(x){ return x.name && x.name.indexOf('上证指数') >= 0; })[0] || (d.indexes || [])[0] || {};
+  var td = (st.trade_date || (d.meta && d.meta.trade_date) || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+  var pct = Number(idx.pct_chg || 0); var amt = Number(st.total_amount || 0) / 1e12;
+  el.innerHTML =
+    '<div class="snap-main">' +
+      '<div class="snap-k">DRIVING COCKPIT <span>·</span> 今日收盘 · ' + esc(td) + '</div>' +
+      '<div class="snap-temp"><b>' + t + '</b><i>°</i><span class="mood">' + moodOf(t) + '</span></div>' +
+      '<div class="snap-line">全市场 ' + fmt(st.universe, 0) + ' 只 · 上涨 <b class="up">' + fmt(st.num_up, 0) + '</b> / 下跌 <b class="down">' + fmt(st.num_down, 0) + '</b> · 中位 <b>' + fmt(st.pct_median, 2) + '%</b></div>' +
+    '</div>' +
+    '<div class="snap-stats">' +
+      '<div class="snap-cell"><div class="sk">四层全过</div><div class="sv">' + fmt(fn.pass, 0) + '<small>只</small></div></div>' +
+      '<div class="snap-cell"><div class="sk">上证指数</div><div class="sv">' + fmt(idx.close != null ? idx.close : idx.value, 2) + '<small class="' + (pct >= 0 ? 'up' : 'down') + '">' + (pct >= 0 ? '+' : '') + fmt(pct, 2) + '%</small></div></div>' +
+      '<div class="snap-cell"><div class="sk">两市成交额</div><div class="sv">' + fmt(amt, 2) + '<small>万亿</small></div></div>' +
+    '</div>' +
+    '<div class="snap-cta"><div class="links"><a class="primary" href="console/">打开驾驶舱 →</a><a href="console/#/screen">漏斗选股</a><a href="console/#/sectors">板块 RPS</a></div><span class="snap-date">' + esc(td) + ' 收盘 · 公开快照 · 不含自选</span></div>';
+  $('#dstated').textContent = '驾驶舱快照 · ' + td + ' 收盘';
+  var f = $('#footDate'); if(f) f.textContent = td;
+}
+fetch('console/data/overview.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(renderSnap).catch(function(){ renderSnap(null); });
 
-    cards.forEach(function(c){
-      var hay=norm(c.textContent+' '+(c.getAttribute('data-kw')||''));
-      c.classList.toggle('hide', !!kw && hay.indexOf(kw)===-1);
-    });
-
-    secs.forEach(function(s){
-      var visible=s.querySelectorAll('.card:not(.hide)').length;
-      s.classList.toggle('hide', !!kw && visible===0);
-      var cnt=s.querySelector('[data-count]');
-      if(cnt&&kw) cnt.textContent=visible+' 条';
-      if(cnt&&!kw) cnt.textContent='';
-    });
-
-    empty.style.display = (kw && document.querySelectorAll('.card:not(.hide)').length===0) ? 'block' : 'none';
-  });
-
-  /* ---------- 分区淡入 ---------- */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='none'; io.unobserve(e.target); }
-      });
-    },{threshold:.06});
-    document.querySelectorAll('section').forEach(function(s){
-      s.style.opacity=0; s.style.transform='translateY(10px)';
-      s.style.transition='opacity .5s ease, transform .5s ease';
-      io.observe(s);
-    });
+/* ============ install (PWA) ============ */
+var installBtn = $('#btnInstall'), deferredPrompt = null;
+var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+if(standalone){ installBtn.classList.add('hidden'); } else { installBtn.classList.remove('hidden'); }
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; installBtn.classList.remove('hidden'); installBtn.title = '把工作台装到桌面'; });
+window.addEventListener('appinstalled', function(){ deferredPrompt = null; installBtn.classList.add('hidden'); toast('已安装：去桌面或开始菜单找「MR.牛 · 工作台」'); });
+var sheet = $('#sheet');
+function openSheet(){
+  if(toastEl) toastEl.classList.remove('show');
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var steps;
+  if(isIOS){
+    steps = ['点 Safari 底部的「分享」按钮（方框带向上箭头）', '在菜单里往下找到「添加到主屏幕」', '点右上角「添加」——桌面出现「牛工作台」图标'];
+  } else if(isAndroid){
+    steps = ['点浏览器右上角 ⋮ 菜单', '选「安装应用」或「添加到主屏幕」', '确认安装——桌面出现「牛工作台」图标，可像 App 一样全屏打开'];
+  } else {
+    steps = ['Edge：地址栏右侧的「应用」图标 → 点「安装」；或菜单 ⋯ → 应用 → 将此站点作为应用安装。Chrome：地址栏右侧的安装图标，或菜单 → 投放、保存和分享 → 安装页面为应用。', '安装后，桌面和开始菜单会出现「MR.牛 · 工作台」，用独立窗口打开，没有地址栏。', '也可以把开始菜单里的它固定到任务栏；以后跟我说「更新工作台」即可更新内容。'];
   }
+  $('#shSteps').innerHTML = steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('');
+  $('#shSub').textContent = deferredPrompt ? '点「安装」确认即可。' : '按下面的步骤操作，一次就装好。';
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+}
+function closeSheet(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); }
+installBtn.addEventListener('click', function(){
+  if(deferredPrompt){
+    var dp = deferredPrompt; deferredPrompt = null;
+    var fellBack = false;
+    function backToSheet(){ if(!fellBack){ fellBack = true; openSheet(); } }
+    try {
+      var pr = dp.prompt();
+      if(pr && pr.then){ pr.then(function(){}, backToSheet); }
+      if(dp.userChoice && dp.userChoice.then){ dp.userChoice.then(function(){}, backToSheet); }
+      return;
+    } catch(e){ /* 没有用户手势 / 浏览器拒绝 → 退回图文安装指引 */ backToSheet(); }
+  }
+  openSheet();
+});
+$('#shClose').addEventListener('click', closeSheet);
+$('#shOk').addEventListener('click', closeSheet);
+$('#shBack').addEventListener('click', closeSheet);
+$('#shCopy').addEventListener('click', function(){ copyText(location.href.split('#')[0], function(){ toast('已复制本站链接'); }); });
+
+/* ============ service worker ============ */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+
+/* ============ init ============ */
+syncFavUI();
+applyFilter();
 })();
 </script>
 </body>

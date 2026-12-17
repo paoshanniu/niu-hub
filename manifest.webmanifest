@@ -1,0 +1,26 @@
+{
+  "name": "MR.牛 · 工作台",
+  "short_name": "牛工作台",
+  "description": "MR.牛 的统一入口：驾驶舱快照、报告、项目、健康档案、本地服务与常用口令。可安装到桌面，离线可开。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "驾驶舱 · 今日概览", "short_name": "驾驶舱", "url": "console/", "description": "温度、四层漏斗、板块 RPS 与个股体检（公开快照）"},
+    {"name": "漏斗选股", "short_name": "选股", "url": "console/#/screen", "description": "陶博士四层漏斗筛选结果"},
+    {"name": "板块 RPS", "short_name": "板块", "url": "console/#/sectors", "description": "525 个板块按 5 日 RPS 排名"}
+  ]
+}
