@@ -456,7 +456,7 @@ function _sjson(name) {
   }
   return _sCache.get(name);
 }
-function _sScreen(d, q) {
+async function _sScreen(d, q) {
   const rps = Number(q.get('rps') ?? 90);
   const near = Number(q.get('near') ?? 10);
   const ma = (q.get('ma') ?? '1') === '1';
@@ -466,7 +466,8 @@ function _sScreen(d, q) {
   const limit = Math.min(300, Math.max(1, parseInt(q.get('limit') || '80', 10) || 80));
   const block = (q.get('block') || '').trim();
   let rows = d.rows || [];
-  if (block) { const set = new Set(d.blocks[block] || []); rows = rows.filter(r => set.has(r.code)); }
+  // blocks 在静态版里存的是 d.rows 的下标数组（压缩体积），filter 第二参是原下标
+  if (block) { const bl = await _sjson('blocks'); const ids = new Set(bl[block] || []); rows = rows.filter((r, i) => ids.has(i)); }
   const scanned = rows.length;
   const out = rows.filter(r => {
     if (String(r.name || '').includes('ST') || !r.close) return false;
@@ -496,11 +497,11 @@ async function staticApi(path) {
   if (p === '/api/screen') return _sScreen(await _sjson('stocks'), q);
   if (p === '/api/stock') {
     const code = q.get('code') || '';
-    const d = await _sjson('stocks');
-    const all = d.rows || [];
-    const by = new Map(all.map(x => [x.code, x]));
-    const r = by.get(code);
+    const bkey = code.split('.')[0].slice(0, 3);
+    const [bucket, d] = await Promise.all([_sjson('detail/' + bkey), _sjson('stocks')]);
+    const r = (bucket.rows || []).find(x => x.code === code);
     if (!r) throw new Error('快照里没有这只股票：' + code);
+    const by = new Map((d.rows || []).map(x => [x.code, x]));
     const peers = (r.peers || []).map(p => {
       if (p && typeof p === 'object') return p;
       const x = by.get(p);
@@ -777,9 +778,9 @@ function dataStripHtml(m) {
 }
 
 async function renderOverview(seq) {
-  const [ov, wl, secs, top] = await Promise.all([
-    api('/api/overview'), api('/api/watchlist'), api('/api/sectors?n=600'), api('/api/screen?limit=5'),
-  ]);
+  const reqs = [api('/api/overview'), api('/api/watchlist'), api('/api/sectors?n=600')];
+  if (!STATIC) reqs.push(api('/api/screen?limit=5'));
+  const [ov, wl, secs, top] = await Promise.all(reqs);
   if (seq !== goSeq) return;
   state.meta = ov.meta || null;
   state.sectorsAll = secs.rows || [];
@@ -829,7 +830,7 @@ async function renderOverview(seq) {
   const wtop = wrows.slice().sort((a, b) => (b.pct_chg ?? -999) - (a.pct_chg ?? -999)).slice(0, 5);
   const secRows = secs.rows || [];
   const mainSec = secRows.filter(s => s.rps5 >= 90 && s.rps20 >= 90).length;
-  const passRows = top.rows || [];
+  const passRows = STATIC ? (ov.top5 || []) : (top.rows || []);
 
   $('#main').innerHTML = `
     <div class="pagehead">
